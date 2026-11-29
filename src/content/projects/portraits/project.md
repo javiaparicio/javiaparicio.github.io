@@ -85,4 +85,7 @@ captions:
   "29.webp":
     name: Veronika Valentova
     url: https://www.instagram.com/veronika_valentova_model_/
+  "30.webp":
+    name: Soraya Romero
+    url: https://sorayaromero.com/
 ---
