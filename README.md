@@ -197,7 +197,7 @@ description:
 category: portraits   # portraits | personal-branding | teams | editorial | other
 featured: false
 draft: false
-layout: editorial     # editorial | grid | masonry | hero-grid | full-width
+layout: masonry       # masonry (only supported gallery layout)
 ---
 ```
 

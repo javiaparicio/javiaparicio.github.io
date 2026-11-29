@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import type { Locale } from '../../lib/i18n';
-import { applyContentTokens } from '../../lib/content';
 import { pageCopy } from '../../content/pages/copy';
 import { pageHeadings, ui } from '../../lib/ui';
 import { SITE } from '../../lib/site';
@@ -14,7 +13,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const introHtml = applyContentTokens(pageCopy.contact[locale], locale);
+const introHtml = pageCopy.contact[locale];
 const telegramUrl =
   SITE.social.find((s) => s.name === 'Telegram')?.url ?? 'https://t.me/javiapariciofoto';
 ---

@@ -1,6 +1,5 @@
 ---
 import AboutPage from '../../../components/pages/AboutPage.astro';
-import { applyContentTokens } from '../../../lib/content';
 import { pageCopy } from '../../../content/pages/copy';
 ---
-<AboutPage locale="es" html={applyContentTokens(pageCopy.about.es, 'es')} />
+<AboutPage locale="es" html={pageCopy.about.es} />

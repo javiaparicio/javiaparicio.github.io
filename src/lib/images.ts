@@ -9,16 +9,6 @@ const IMAGE_GLOB = import.meta.glob<{ default: ImageMetadata }>(
 
 const IMAGE_EXT = /\.(jpe?g|png|webp|avif)$/i;
 
-/** Natural sort: 2 before 10, case-insensitive, numeric-aware. */
-export function naturalCompare(a: string, b: string): number {
-  return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
-}
-
-/** Reverse natural sort by numeric filename key (29 before 10 before 2). */
-export function naturalCompareDesc(a: string, b: string): number {
-  return compareNumericDesc(a, b);
-}
-
 function parseGlobPath(path: string): { slug: string; filename: string } | null {
   const match = path.match(
     /\/src\/content\/projects\/([^/]+)\/images\/([^/]+)$/,
@@ -69,15 +59,6 @@ export function renderCaptionHtml(label: string, url?: string): string {
   return text;
 }
 
-export function listProjectImagePaths(slug: string): string[] {
-  const paths = Object.keys(IMAGE_GLOB)
-    .map(parseGlobPath)
-    .filter((p): p is { slug: string; filename: string } => !!p && p.slug === slug)
-    .map((p) => p.filename)
-    .sort(naturalCompareDesc);
-  return paths;
-}
-
 export async function getProjectImages(
   slug: string,
   locale: Locale,
@@ -92,7 +73,7 @@ export async function getProjectImages(
     entries.push({ filename: parsed.filename, path });
   }
 
-  entries.sort((a, b) => naturalCompareDesc(a.filename, b.filename));
+  entries.sort((a, b) => compareNumericDesc(a.filename, b.filename));
 
   const images: ProjectImage[] = [];
   for (const entry of entries) {

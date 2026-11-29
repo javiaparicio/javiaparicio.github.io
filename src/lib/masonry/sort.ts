@@ -21,7 +21,3 @@ export function compareNumericDesc(a: string, b: string): number {
   if (na === null && nb !== null) return 1;
   return b.localeCompare(a, undefined, { numeric: true, sensitivity: 'base' });
 }
-
-export function sortFilenamesNumericDesc(filenames: string[]): string[] {
-  return [...filenames].sort(compareNumericDesc);
-}

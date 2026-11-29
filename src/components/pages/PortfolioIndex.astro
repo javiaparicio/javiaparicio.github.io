@@ -33,7 +33,6 @@ const events = eventsEntry ? await resolveProject(eventsEntry, locale) : null;
     <div class="gallery-bleed page-block">
       <Gallery
         slides={portraits.slides}
-        layout={portraitsEntry.data.layout}
         locale={locale}
         showCaptions={false}
       />

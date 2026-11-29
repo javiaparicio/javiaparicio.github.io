@@ -1,4 +1,3 @@
-import type { Locale } from './i18n';
 import type { PageKey } from './routes';
 import uiData from '../content/editable/ui.json';
 import metaData from '../content/editable/meta.json';
@@ -10,17 +9,6 @@ type Localized = { de: string; en: string; es: string };
  * Page bodies: `src/content/editable/pages/*.md`
  */
 export const ui = uiData;
-
-export function uiT(
-  group: keyof typeof ui,
-  key: string,
-  locale: Locale,
-): string {
-  const g = ui[group] as Record<string, Localized>;
-  const entry = g[key];
-  if (!entry) return key;
-  return entry[locale] ?? entry.de;
-}
 
 /** Document / SEO titles — edit `meta.json` → pageTitles */
 export const pageTitles = metaData.pageTitles as Record<PageKey, Localized>;

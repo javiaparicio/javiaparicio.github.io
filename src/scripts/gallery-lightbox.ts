@@ -150,4 +150,3 @@ function boot(): void {
 }
 
 boot();
-document.addEventListener('astro:page-load', boot);

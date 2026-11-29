@@ -1,5 +1,6 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 const localized = z.union([
   z.string(),
@@ -30,9 +31,7 @@ const projects = defineCollection({
     featured: z.boolean().default(false),
     draft: z.boolean().default(false),
     cover: z.string().optional(),
-    layout: z
-      .enum(['editorial', 'grid', 'masonry', 'hero-grid', 'full-width', 'salon'])
-      .default('editorial'),
+    layout: z.enum(['masonry']).default('masonry'),
     seoTitle: localized.optional(),
     seoDescription: localized.optional(),
     /** Optional caption keyed by filename. `name` if it is the same in every language; otherwise de/en/es. Optional https `url` turns the caption into a link. */

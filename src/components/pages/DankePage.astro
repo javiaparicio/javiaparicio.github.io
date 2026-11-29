@@ -1,6 +1,5 @@
 ---
 import type { Locale } from '../../lib/i18n';
-import { applyContentTokens } from '../../lib/content';
 import { pageCopy } from '../../content/pages/copy';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -9,7 +8,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const html = applyContentTokens(pageCopy.danke[locale], locale);
+const html = pageCopy.danke[locale];
 ---
 
 <BaseLayout locale={locale} pageKey="danke" noindex>

@@ -1,4 +1,4 @@
-/** Breakpoint → column count. `maxWidth` is exclusive upper bound in CSS px; omit for the last tier. */
+/** Breakpoint → column count. Sorted ascending by `minWidth`. */
 export type MasonryBreakpoint = {
   /** Match when container width is >= this value (px). */
   minWidth: number;
@@ -28,11 +28,4 @@ export type MasonryPackResult = {
   height: number;
   columns: number;
   columnWidth: number;
-};
-
-export type MasonryGalleryConfig = {
-  gap: number;
-  breakpoints: MasonryBreakpoint[];
-  maxWidth?: number;
-  eagerCount: number;
 };

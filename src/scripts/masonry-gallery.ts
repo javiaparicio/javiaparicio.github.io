@@ -1,5 +1,6 @@
 import {
   CAPTION_RESERVE_PX,
+  DEFAULT_MASONRY_BREAKPOINTS,
   columnsForWidth,
   packMasonry,
   type MasonryBreakpoint,
@@ -9,21 +10,14 @@ import {
 type GalleryEl = HTMLElement & { __masonryWired?: boolean };
 
 function parseBreakpoints(raw: string | undefined): MasonryBreakpoint[] {
-  if (!raw) {
-    return [
-      { minWidth: 0, columns: 1 },
-      { minWidth: 480, columns: 2 },
-      { minWidth: 768, columns: 3 },
-      { minWidth: 1024, columns: 4 },
-    ];
-  }
+  if (!raw) return DEFAULT_MASONRY_BREAKPOINTS;
   try {
     const parsed = JSON.parse(raw) as MasonryBreakpoint[];
     return Array.isArray(parsed) && parsed.length
       ? parsed
-      : parseBreakpoints(undefined);
+      : DEFAULT_MASONRY_BREAKPOINTS;
   } catch {
-    return parseBreakpoints(undefined);
+    return DEFAULT_MASONRY_BREAKPOINTS;
   }
 }
 
