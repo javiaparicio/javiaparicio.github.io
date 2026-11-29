@@ -69,9 +69,9 @@ const processSteps = [
       <p class="home-open__lead">{ui.home.lead[locale]}</p>
       <p class="home-open__lead">{ui.home.lead2[locale]}</p>
       <div class="cta-row">
-        <a class="btn" href={getPagePath('contact', locale)}>{ui.home.cta[locale]}</a>
+        <a class="btn" href={getPagePath('portfolio', locale)}>{ui.nav.portfolio[locale]}</a>
         <a class="btn btn--ghost" href={getPagePath('events', locale)}>{ui.home.eventsCta[locale]}</a>
-        <a class="btn btn--ghost" href={getPagePath('portfolio', locale)}>{ui.nav.portfolio[locale]}</a>
+        <a class="btn btn--ghost" href={getPagePath('contact', locale)}>{ui.home.cta[locale]}</a>
       </div>
     </div>
   </section>
@@ -156,8 +156,8 @@ const processSteps = [
       <h2>{ui.home.eventsTitle[locale]}</h2>
       <p class="home-info__about">{ui.home.eventsText[locale]}</p>
       <div class="cta-row">
-        <a class="btn" href={contactHref(locale, 'events')}>{ui.home.eventsEnquire[locale]}</a>
-        <a class="btn btn--ghost" href={getPagePath('events', locale)}>{ui.home.eventsCta[locale]}</a>
+        <a class="btn" href={getPagePath('events', locale)}>{ui.home.eventsCta[locale]}</a>
+        <a class="btn btn--ghost" href={contactHref(locale, 'events')}>{ui.home.eventsEnquire[locale]}</a>
       </div>
     </div>
   </section>

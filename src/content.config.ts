@@ -32,6 +32,8 @@ const projects = defineCollection({
     draft: z.boolean().default(false),
     cover: z.string().optional(),
     layout: z.enum(['masonry']).default('masonry'),
+    /** When false, figcaptions are hidden even if `captions` exist (lightbox can still use them). */
+    showCaptions: z.boolean().default(true),
     seoTitle: localized.optional(),
     seoDescription: localized.optional(),
     /** Optional caption keyed by filename. `name` if it is the same in every language; otherwise de/en/es. Optional https `url` turns the caption into a link. */

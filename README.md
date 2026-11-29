@@ -182,22 +182,57 @@ src/content/projects/new-project/
     └── 02.jpg
 ```
 
-2. Minimal `project.md`:
+2. Add `project.md`. Defaults live in `src/content.config.ts` — you only need to set what you use or what differs from the default. Full field list:
 
 ```yaml
 ---
+# Required
 title:
   de: Neues Projekt
   en: New project
   es: Nuevo proyecto
+
+# Optional localized blurb under the H1
 description:
   de: Kurze Beschreibung
   en: Short description
   es: Descripción breve
-category: portraits   # portraits | personal-branding | teams | editorial | other
-featured: false
-draft: false
-layout: masonry       # masonry (only supported gallery layout)
+
+# portraits | personal-branding | teams | editorial | other
+category: portraits
+
+# Optional metadata
+location: Bern
+date: 2026-01-15          # optional; sorts featured lists when present
+cover: "01.webp"          # optional; defaults to first image after numeric sort
+
+# Flags (schema defaults shown)
+featured: false           # default: false
+draft: false              # default: false — omit from public listings when true
+layout: masonry           # default: masonry (only supported gallery layout)
+showCaptions: true        # default: true — set false to hide figcaptions
+
+# Optional SEO overrides (else meta.json / title+description)
+seoTitle:
+  de: …
+  en: …
+  es: …
+seoDescription:
+  de: …
+  en: …
+  es: …
+
+# Optional captions keyed by filename.
+# Use `name` when the label is the same in every language;
+# otherwise de/en/es. Optional https `url` turns the caption into a link.
+captions:
+  "01.webp":
+    name: Example
+    url: https://example.com/
+  "02.webp":
+    de: Beispiel
+    en: Example
+    es: Ejemplo
 ---
 ```
 

@@ -195,9 +195,9 @@
       "es": "Desde 150 CHF"
     },
     "eventsTitle": {
-      "de": "Eventfotografie Bern",
-      "en": "Event photography in Bern",
-      "es": "Fotografía de eventos en Berna"
+      "de": "Eventfotografie",
+      "en": "Event photography",
+      "es": "Fotografía de eventos"
     },
     "eventsText": {
       "de": "Konzerte, Firmenanlässe und Festivals in Bern und der Region — professionell dokumentiert. Gerne erstelle ich Ihnen ein Angebot.",
@@ -210,9 +210,9 @@
       "es": "Ver eventos"
     },
     "eventsEnquire": {
-      "de": "Event anfragen",
-      "en": "Enquire about an event",
-      "es": "Consultar un evento"
+      "de": "Angebot anfragen",
+      "en": "Request a quote",
+      "es": "Pedir presupuesto"
     }
   },
   "portfolio": {
@@ -226,10 +226,10 @@
       "en": "View",
       "es": "Ver"
     },
-    "eventsTeaser": {
-      "de": "Eventfotografie in Bern",
-      "en": "Event photography in Bern",
-      "es": "Fotografía de eventos en Berna"
+    "otherProjects": {
+      "de": "Weitere Projekte",
+      "en": "Other projects",
+      "es": "Otros proyectos"
     }
   },
   "gallery": {

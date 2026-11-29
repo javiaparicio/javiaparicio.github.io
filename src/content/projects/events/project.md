@@ -1,8 +1,8 @@
 ---
 title:
-  de: Eventfotografie Bern
-  en: Event Photography Bern
-  es: Fotografía de eventos Berna
+  de: Eventfotografie
+  en: Event photography
+  es: Fotografía de eventos
 description:
   de: Konzerte, Firmenanlässe und Festivals in Bern und Region. Professionelle Eventfotografie auf Anfrage.
   en: Concerts, corporate events and festivals in Bern and the region. Professional event photography on request.
@@ -12,6 +12,7 @@ location: Bern
 featured: true
 draft: false
 layout: masonry
+showCaptions: false
 seoTitle:
   de: Eventfotograf Bern | Firmen & Konzerte
   en: Corporate & Concert Photographer Bern

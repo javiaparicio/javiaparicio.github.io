@@ -64,7 +64,11 @@ const primaryCtaLabel = isEvents
     </header>
 
     <div class="gallery-bleed page-block">
-      <Gallery slides={project.slides} locale={locale} />
+      <Gallery
+        slides={project.slides}
+        locale={locale}
+        showCaptions={entry.data.showCaptions}
+      />
     </div>
 
     <div class="project-page__footer cta-row">
