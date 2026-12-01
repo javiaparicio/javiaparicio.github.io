@@ -53,15 +53,6 @@ export function applyContentTokens(html: string, locale: Locale): string {
   return out;
 }
 
-/** Convert markdown legal copy to HTML after token replacement. */
 export function markdownToHtml(md: string): string {
   return marked.parse(md, { async: false }) as string;
-}
-
-/** Apply tokens then, if content looks like markdown, convert to HTML. */
-export function renderLegalBody(raw: string, locale: Locale): string {
-  const withTokens = applyContentTokens(raw, locale);
-  const trimmed = withTokens.trimStart();
-  if (trimmed.startsWith('<')) return withTokens;
-  return markdownToHtml(withTokens);
 }

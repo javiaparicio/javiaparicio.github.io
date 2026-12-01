@@ -1,4 +1,6 @@
-/** Verified Google Business Profile reviews. Texts are kept verbatim in their original language. */
+import { SITE } from '../lib/site';
+
+/** Google Business Profile reviews. Texts are kept verbatim in their original language. */
 
 export interface Review {
   author: string;
@@ -17,7 +19,7 @@ export interface ReviewSummary {
 export const googleReviews: ReviewSummary = {
   rating: 5.0,
   total: 11,
-  url: 'https://maps.app.goo.gl/DaCMiAwSyeWQKWUCA',
+  url: SITE.maps,
   reviews: [
     {
       author: 'Natascha Marcon',

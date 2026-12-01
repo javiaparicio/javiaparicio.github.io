@@ -23,11 +23,6 @@ export async function getAllProjects(includeDrafts = false): Promise<ProjectEntr
     });
 }
 
-export async function getFeaturedProjects(): Promise<ProjectEntry[]> {
-  const projects = await getAllProjects();
-  return projects.filter((p) => p.data.featured);
-}
-
 export async function getProjectBySlug(
   slug: string,
   includeDrafts = false,
@@ -55,15 +50,11 @@ export type ResolvedProject = {
 export async function resolveProject(
   entry: ProjectEntry,
   locale: Locale,
-  fallbackAlt = '',
 ): Promise<ResolvedProject> {
   const slug = projectSlug(entry);
-  const images = await getProjectImages(
-    slug,
-    locale,
-    entry.data.captions,
-    fallbackAlt,
-  );
+  const title = t(entry.data.title, locale);
+  /** Images without a caption fall back to the project title as alt text. */
+  const images = await getProjectImages(slug, locale, entry.data.captions, title);
   const cover = resolveCover(images, entry.data.cover);
   const slides = await optimizeGalleryImages(images);
   return {
@@ -73,7 +64,7 @@ export async function resolveProject(
     slides,
     cover,
     href: projectHref(slug, locale),
-    title: t(entry.data.title, locale),
+    title,
     description: t(entry.data.description, locale),
   };
 }

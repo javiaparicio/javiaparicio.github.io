@@ -1,8 +1,5 @@
-import {
-  DEFAULT_LOCALE,
-  type Locale,
-  localePath,
-} from './i18n';
+import { DEFAULT_LOCALE, type Locale } from './i18n';
+import { SITE } from './site';
 
 /** Stable page keys used across the site */
 export type PageKey =
@@ -42,7 +39,7 @@ export const LANDING_PATHS = {
   linkedinHeadshotsBern: '/en/linkedin-headshots-bern/',
 } as const;
 
-/** Project slug → page key for dedicated gallery URLs */
+/** Project slug → page key. Every project needs an entry (and page files) to get a URL. */
 export const PROJECT_PAGE: Record<string, PageKey> = {
   portraits: 'portraits',
   events: 'events',
@@ -64,7 +61,7 @@ export function contactHref(locale: Locale, pkg?: ContactPackage): string {
   return pkg ? `${path}?package=${pkg}` : path;
 }
 
-export function absoluteUrl(path: string, site = 'https://javiapariciofoto.ch'): string {
+export function absoluteUrl(path: string, site: string = SITE.url): string {
   const base = site.replace(/\/$/, '');
   if (path.startsWith('http')) return path;
   return `${base}${path.startsWith('/') ? path : `/${path}`}`;
@@ -78,8 +75,12 @@ export function hreflangMap(key: PageKey): Record<Locale, string> {
   };
 }
 
-export function projectHref(slug: string, locale: Locale): string {
+export function projectPageKey(slug: string): PageKey {
   const key = PROJECT_PAGE[slug];
-  if (key) return getPagePath(key, locale);
-  return localePath(locale, `/portfolio/${slug}/`);
+  if (!key) throw new Error(`Project "${slug}" has no page: add it to PROJECT_PAGE in src/lib/routes.ts`);
+  return key;
+}
+
+export function projectHref(slug: string, locale: Locale): string {
+  return getPagePath(projectPageKey(slug), locale);
 }

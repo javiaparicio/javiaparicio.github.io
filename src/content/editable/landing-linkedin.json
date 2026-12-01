@@ -1,0 +1,60 @@
+{
+  "title": "LinkedIn Headshots & Portraits in Bern",
+  "description": "Natural, guided LinkedIn headshots in Bern. Own studio in 3014 Bern, {chf:professional-portrait}, live image selection and delivery in 48–72 hours.",
+  "eyebrow": "Studio & On-Location in Bern · English-Speaking Photographer",
+  "heading": "LinkedIn Headshots & Business Portraits in Bern",
+  "lead": "Look approachable, confident, and credible, even if you hate being in front of a camera. Guided 30-minute studio sessions in Bern with live image selection and delivery in 48–72 hours.",
+  "ctaBook": "Book your session",
+  "ctaPricing": "See pricing & details",
+  "galleryLabel": "Selected LinkedIn and business portraits",
+  "gallery": [
+    { "file": "27.webp", "alt": "Natural LinkedIn portrait of a male professional in a shirt, arms crossed, Bern studio" },
+    { "file": "24.webp", "alt": "Business portrait of a smiling woman in a navy blazer against a light studio background in Bern" },
+    { "file": "05.webp", "alt": "Relaxed LinkedIn headshot of a smiling man in a casual shirt on a dark studio background" },
+    { "file": "08.webp", "alt": "Professional portrait of a woman in a black double-breasted blazer, Bern studio" },
+    { "file": "25.webp", "alt": "Seated business portrait of a woman in a light blue blouse on a grey background" },
+    { "file": "07.webp", "alt": "Black-and-white portrait of a smiling man in a white shirt and suspenders" }
+  ],
+  "stepsTitle": "How a 30-Minute Session Works",
+  "stepLabel": "Step",
+  "steps": [
+    {
+      "title": "Quick Prep & Arrival",
+      "text": "Tell me what role or industry you are targeting. Bring 1–2 outfit options to my studio in Bern (3014) so we can match the right background and lighting."
+    },
+    {
+      "title": "Guided Shooting (No Posing Skills Needed)",
+      "text": "We take our time with relaxed coaching on posture, expression, and angles. You review the shots live on screen as we go, so there is no guesswork."
+    },
+    {
+      "title": "Fast Delivery Ready for LinkedIn",
+      "text": "We pick your top 3 favourites together before you leave. Within 48–72 hours, you receive retouched high-resolution files plus a ready-to-upload LinkedIn crop."
+    }
+  ],
+  "pricingTitle": "Transparent Pricing",
+  "packageCta": "Book this package",
+  "faqTitle": "Frequently Asked Questions",
+  "faq": [
+    {
+      "question": "What should I wear for a LinkedIn headshot?",
+      "answer": "Solid colours and well-fitted layers (such as a blazer, shirt, or clean knitwear) work best and keep the focus on your face. Avoid busy patterns, thin stripes, or large logos. You can bring one extra outfit so we can shoot two distinct looks."
+    },
+    {
+      "question": "I usually feel awkward in front of a camera. Is that a problem?",
+      "answer": "Not at all: most of my clients say the exact same thing before we start. You do not need any posing experience. I guide you step by step with natural prompts and show you the results on screen during the session so you can relax and see how good you look."
+    },
+    {
+      "question": "Can I wear glasses during the shoot?",
+      "answer": "Yes. If you wear glasses daily, you should wear them in your LinkedIn photo so people recognise you. I adjust the studio lighting angles specifically to avoid distracting reflections on your lenses."
+    },
+    {
+      "question": "How fast will I receive my finished photos?",
+      "answer": "Your 3 selected images are professionally retouched (natural skin tones, stray hairs, lighting balance) and delivered digitally within 48 to 72 hours, in both full resolution and an optimised square crop for LinkedIn."
+    }
+  ],
+  "closingTitle": "Ready to update your LinkedIn profile?",
+  "closingText": "Sessions are available in German, English, or Spanish at my studio in Bern. Send a quick message with your preferred days and I will get back to you within 24 hours.",
+  "closingCta": "Contact & Book",
+  "teaser": "Learn more about LinkedIn headshots in Bern →",
+  "footerLabel": "LinkedIn Headshots Bern"
+}

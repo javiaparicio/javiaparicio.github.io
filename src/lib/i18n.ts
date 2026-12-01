@@ -24,14 +24,3 @@ export function t(value: LocalizedString | undefined, locale: Locale): string {
   if (typeof value === 'string') return value;
   return value[locale] ?? value.de ?? '';
 }
-
-export function localePath(locale: Locale, path = '/'): string {
-  const clean = path.startsWith('/') ? path : `/${path}`;
-  if (locale === DEFAULT_LOCALE) return clean === '' ? '/' : clean;
-  if (clean === '/') return `/${locale}/`;
-  return `/${locale}${clean}`;
-}
-
-export function isLocale(value: string): value is Locale {
-  return (LOCALES as readonly string[]).includes(value);
-}

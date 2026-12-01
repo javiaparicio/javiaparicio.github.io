@@ -1,25 +1,13 @@
 import {
   CAPTION_RESERVE_PX,
   DEFAULT_MASONRY_BREAKPOINTS,
+  DEFAULT_MASONRY_GAP_PX,
   columnsForWidth,
   packMasonry,
-  type MasonryBreakpoint,
   type MasonryItemInput,
 } from '../lib/masonry/index.ts';
 
 type GalleryEl = HTMLElement & { __masonryWired?: boolean };
-
-function parseBreakpoints(raw: string | undefined): MasonryBreakpoint[] {
-  if (!raw) return DEFAULT_MASONRY_BREAKPOINTS;
-  try {
-    const parsed = JSON.parse(raw) as MasonryBreakpoint[];
-    return Array.isArray(parsed) && parsed.length
-      ? parsed
-      : DEFAULT_MASONRY_BREAKPOINTS;
-  } catch {
-    return DEFAULT_MASONRY_BREAKPOINTS;
-  }
-}
 
 function readItems(gallery: HTMLElement): {
   elements: HTMLElement[];
@@ -45,19 +33,12 @@ function readItems(gallery: HTMLElement): {
 }
 
 function applyPack(gallery: HTMLElement): void {
-  const gap = Number(gallery.dataset.gap || '12');
-  const breakpoints = parseBreakpoints(gallery.dataset.breakpoints);
-  const maxWidthAttr = gallery.dataset.maxWidth;
-  const maxWidth = maxWidthAttr ? Number(maxWidthAttr) : undefined;
-
-  const measured = gallery.clientWidth;
-  const width =
-    maxWidth && maxWidth > 0 ? Math.min(measured, maxWidth) : measured;
+  const width = gallery.clientWidth;
   if (width <= 0) return;
 
-  const columnCount = columnsForWidth(width, breakpoints);
+  const columnCount = columnsForWidth(width, DEFAULT_MASONRY_BREAKPOINTS);
   const { elements, items, extras } = readItems(gallery);
-  const result = packMasonry(items, columnCount, width, gap, extras);
+  const result = packMasonry(items, columnCount, width, DEFAULT_MASONRY_GAP_PX, extras);
 
   gallery.style.height = `${result.height}px`;
   gallery.dataset.columns = String(result.columns);

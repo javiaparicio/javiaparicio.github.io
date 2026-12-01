@@ -1,10 +1,5 @@
 ---
 import LegalPage from '../../components/pages/LegalPage.astro';
-import { renderLegalBody } from '../../lib/content';
-import { termsCopy } from '../../content/legal/terms';
+import { pageCopy } from '../../content/pages/copy';
 ---
-<LegalPage
-  locale="de"
-  pageKey="terms"
-  html={renderLegalBody(termsCopy.de, 'de')}
-/>
+<LegalPage locale="de" pageKey="terms" html={pageCopy.terms.de} />

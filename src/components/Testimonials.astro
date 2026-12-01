@@ -1,5 +1,6 @@
 ---
-import type { Locale } from '../lib/i18n';
+import { LOCALE_META, type Locale } from '../lib/i18n';
+import { ui } from '../lib/ui';
 import { googleReviews } from '../data/reviews';
 
 interface Props {
@@ -8,36 +9,20 @@ interface Props {
 
 const { lang } = Astro.props;
 
-const copy = {
-  en: {
-    title: 'What clients say',
-    badge: (rating: string, total: number) => [`${rating}`, `rating on Google (${total} verified reviews)`],
-    link: 'Read all reviews on Google',
-    stars: '5 out of 5 stars',
-  },
-  de: {
-    title: 'Kundenstimmen',
-    badge: (rating: string, total: number) => [`${rating}`, `Bewertung auf Google (${total} verifizierte Rezensionen)`],
-    link: 'Alle Rezensionen auf Google ansehen',
-    stars: '5 von 5 Sternen',
-  },
-  es: {
-    title: 'Lo que dicen mis clientes',
-    badge: (rating: string, total: number) => [`Valoración de ${rating}`, `en Google (${total} reseñas verificadas)`],
-    link: 'Ver todas las reseñas en Google',
-    stars: '5 de 5 estrellas',
-  },
-} as const;
-
-const t = copy[lang];
-const [badgeBefore, badgeAfter] = t.badge(googleReviews.rating.toFixed(1), googleReviews.total);
+const t = ui.testimonials;
+const rating = new Intl.NumberFormat(LOCALE_META[lang].htmlLang, {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+}).format(googleReviews.rating);
+const badgeBefore = t.rating[lang].replace('{rating}', rating);
+const badgeAfter = t.ratingSource[lang].replace('{total}', String(googleReviews.total));
 const featured = googleReviews.reviews.filter((review) => review.featured);
 const starPath =
   'M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96z';
 ---
 
 <section class="testimonials" aria-labelledby="testimonials-title">
-  <h2 id="testimonials-title" class="testimonials__title">{t.title}</h2>
+  <h2 id="testimonials-title" class="testimonials__title">{t.title[lang]}</h2>
   <p class="testimonials__badge">
     {badgeBefore} <span aria-hidden="true">★</span> {badgeAfter}
   </p>
@@ -46,7 +31,7 @@ const starPath =
     {
       featured.map((review) => (
         <figure class="testimonial">
-          <svg class="testimonial__stars" viewBox="0 0 120 24" role="img" aria-label={t.stars}>
+          <svg class="testimonial__stars" viewBox="0 0 120 24" role="img" aria-label={t.stars[lang]}>
             {[0, 1, 2, 3, 4].map((i) => (
               <path d={starPath} transform={`translate(${i * 24} 0)`} />
             ))}
@@ -63,7 +48,7 @@ const starPath =
   </div>
 
   <p class="testimonials__more">
-    <a href={googleReviews.url} target="_blank" rel="noopener noreferrer">{t.link}</a>
+    <a href={googleReviews.url} target="_blank" rel="noopener noreferrer">{t.link[lang]}</a>
   </p>
 </section>
 

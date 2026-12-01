@@ -25,15 +25,20 @@
       "en": "Menu",
       "es": "Menú"
     },
-    "close": {
-      "de": "Schliessen",
-      "en": "Close",
-      "es": "Cerrar"
-    },
     "language": {
       "de": "Sprache",
       "en": "Language",
       "es": "Idioma"
+    },
+    "skip": {
+      "de": "Zum Inhalt springen",
+      "en": "Skip to content",
+      "es": "Saltar al contenido"
+    },
+    "primary": {
+      "de": "Hauptnavigation",
+      "en": "Main navigation",
+      "es": "Navegación principal"
     }
   },
   "footer": {
@@ -80,7 +85,7 @@
       "es": "Fotógrafo de retratos en Berna"
     },
     "lead": {
-      "de": "Ich helfe Fachpersonen, Unternehmerinnen und Personal Brands, ihre Bildwirkung authentisch und professionell zu zeigen.",
+      "de": "Ich helfe Fachpersonen, Unternehmerinnen und Unternehmern sowie Personal Brands, ihre Bildwirkung authentisch und professionell zu zeigen.",
       "en": "I help professionals, entrepreneurs and personal brands present their image authentically and professionally.",
       "es": "Ayudo a profesionales, emprendedores y marcas personales a presentar su imagen de forma auténtica y profesional."
     },
@@ -93,16 +98,6 @@
       "de": "Session anfragen",
       "en": "Request a session",
       "es": "Solicitar sesión"
-    },
-    "selected": {
-      "de": "Arbeit aus dem Studio",
-      "en": "Work from the studio",
-      "es": "Trabajo del estudio"
-    },
-    "viewAll": {
-      "de": "Alle Porträts ansehen",
-      "en": "View all portraits",
-      "es": "Ver todos los retratos"
     },
     "servicesTitle": {
       "de": "Pakete",
@@ -120,7 +115,7 @@
       "es": "Para quién"
     },
     "forWhomText": {
-      "de": "Selbstständige, Coaches, Unternehmerinnen und kleine Teams, die ein professionelles Bild brauchen, das zu ihnen passt.",
+      "de": "Selbstständige, Coaches, Unternehmerinnen und Unternehmer sowie kleine Teams, die ein professionelles Bild brauchen, das zu ihnen passt.",
       "en": "Freelancers, coaches, founders and small teams who need a professional image that fits who they are.",
       "es": "Autónomos, coaches, emprendedores y equipos pequeños que necesitan una imagen profesional que encaje con quiénes son."
     },
@@ -140,7 +135,7 @@
       "es": "Concertamos una cita en el estudio en Berna"
     },
     "process3": {
-      "de": "In der Session gebe ich klare Ansagen zu Haltung und Blick; Pose-Erfahrung braucht es nicht",
+      "de": "In der Session gebe ich klare Ansagen zu Haltung und Blick; Posing-Erfahrung braucht es nicht",
       "en": "In the session I give clear direction on posture and expression; no posing experience needed",
       "es": "En la sesión le indico postura y mirada; no hace falta experiencia previa"
     },
@@ -169,64 +164,64 @@
       "en": "Images ready for LinkedIn, your website and professional communication",
       "es": "Imágenes listas para LinkedIn, su web y comunicación profesional"
     },
-    "aboutTitle": {
-      "de": "Über mich",
-      "en": "About",
-      "es": "Sobre mí"
-    },
-    "aboutText": {
-      "de": "Ich bin Javi Aparicio, Portraitfotograf in Bern. Nah und geführt, damit Sie sich in den Bildern wiedererkennen.",
-      "en": "I am Javi Aparicio, a portrait photographer in Bern. Close direction, so you recognise yourself in the photographs.",
-      "es": "Soy Javi Aparicio, fotógrafo de retratos en Berna. Dirección cercana, para que se reconozca en las fotos."
-    },
-    "contactTitle": {
-      "de": "Nächster Schritt",
-      "en": "Next step",
-      "es": "Siguiente paso"
-    },
-    "contactText": {
-      "de": "Schreiben Sie mir wofür, und ich sage Ihnen, welches Paket passt.",
-      "en": "Tell me what you need them for, and I will say which package fits.",
-      "es": "Cuénteme para qué las necesita y le digo qué paquete encaja."
-    },
-    "fromPrice": {
-      "de": "Ab 150 CHF",
-      "en": "From CHF 150",
-      "es": "Desde 150 CHF"
-    },
     "eventsTitle": {
       "de": "Eventfotografie",
       "en": "Event photography",
       "es": "Fotografía de eventos"
     },
     "eventsText": {
-      "de": "Konzerte, Firmenanlässe und Festivals in Bern und der Region — professionell dokumentiert. Gerne erstelle ich Ihnen ein Angebot.",
-      "en": "Concerts, corporate events and festivals in Bern and the region — documented professionally. Happy to send a quote.",
-      "es": "Conciertos, eventos corporativos y festivales en Berna y alrededores — documentados con profesionalidad. Con gusto le envío un presupuesto."
+      "de": "Konzerte, Firmenanlässe und Festivals, von Bern aus in der ganzen Schweiz professionell dokumentiert. Gerne erstelle ich Ihnen ein Angebot.",
+      "en": "Concerts, corporate events and festivals, documented professionally from Bern across Switzerland. Happy to send a quote.",
+      "es": "Conciertos, eventos corporativos y festivales, documentados con profesionalidad desde Berna por toda Suiza. Con gusto le envío un presupuesto."
     },
     "eventsCta": {
       "de": "Events ansehen",
       "en": "View events",
       "es": "Ver eventos"
+    }
+  },
+  "linktree": {
+    "website": {
+      "de": "Website",
+      "en": "Website",
+      "es": "Web"
     },
-    "eventsEnquire": {
-      "de": "Angebot anfragen",
-      "en": "Request a quote",
-      "es": "Pedir presupuesto"
+    "review": {
+      "de": "Google-Bewertung schreiben",
+      "en": "Write a Google review",
+      "es": "Escribir una reseña en Google"
+    },
+    "wishlist": {
+      "de": "Meine Digitec-Wunschliste",
+      "en": "My Digitec wishlist",
+      "es": "Mi lista de deseos en Digitec"
     }
   },
-  "clients": {
-    "heading": {
-      "de": "Ausgewählte Kunden in Bern",
-      "en": "Selected clients in Bern",
-      "es": "Clientes seleccionados en Berna"
-    }
-  },
-  "press": {
-    "heading": {
-      "de": "Porträts veröffentlicht in",
-      "en": "Portraits published in",
-      "es": "Retratos publicados en"
+  "testimonials": {
+    "title": {
+      "de": "Kundenstimmen",
+      "en": "What clients say",
+      "es": "Lo que dicen mis clientes"
+    },
+    "rating": {
+      "de": "{rating}",
+      "en": "{rating}",
+      "es": "Valoración de {rating}"
+    },
+    "ratingSource": {
+      "de": "Bewertung auf Google ({total} Rezensionen)",
+      "en": "rating on Google ({total} reviews)",
+      "es": "en Google ({total} reseñas)"
+    },
+    "link": {
+      "de": "Alle Rezensionen auf Google ansehen",
+      "en": "Read all reviews on Google",
+      "es": "Ver todas las reseñas en Google"
+    },
+    "stars": {
+      "de": "5 von 5 Sternen",
+      "en": "5 out of 5 stars",
+      "es": "5 de 5 estrellas"
     }
   },
   "portfolio": {
@@ -280,9 +275,9 @@
       "es": "Estudio en 3014 Berna · Sesiones en alemán, inglés y español"
     },
     "service": {
-      "de": "Art der Session*",
-      "en": "Session type*",
-      "es": "Tipo de sesión*"
+      "de": "Art der Anfrage*",
+      "en": "Type of enquiry*",
+      "es": "Tipo de consulta*"
     },
     "servicePh": {
       "de": "Bitte wählen …",
@@ -290,26 +285,15 @@
       "es": "Seleccione …"
     },
     "serviceOptions": {
-      "de": {
-        "linkedin": "Business- & LinkedIn-Porträt (CHF 150 · 30 Min. · 3 Fotos)",
-        "branding": "Personal Branding (ab CHF 350)",
-        "teams": "Teams & Unternehmen (ab CHF 350)",
-        "events": "Eventfotografie",
-        "other": "Anderes / allgemeine Frage"
+      "events": {
+        "de": "Eventfotografie",
+        "en": "Event photography",
+        "es": "Fotografía de eventos"
       },
-      "en": {
-        "linkedin": "LinkedIn & Business Portrait (CHF 150 · 30 min · 3 photos)",
-        "branding": "Personal Branding (From CHF 350)",
-        "teams": "Teams & Companies (From CHF 350)",
-        "events": "Event Photography",
-        "other": "Other / General question"
-      },
-      "es": {
-        "linkedin": "Retrato Profesional y LinkedIn (CHF 150 · 30 min · 3 fotos)",
-        "branding": "Marca Personal (desde CHF 350)",
-        "teams": "Equipos y Empresas (desde CHF 350)",
-        "events": "Fotografía de eventos",
-        "other": "Otro / consulta general"
+      "other": {
+        "de": "Anderes / allgemeine Frage",
+        "en": "Other / general question",
+        "es": "Otro / consulta general"
       }
     },
     "name": {
@@ -421,20 +405,10 @@
       "en": "Request a session",
       "es": "Solicitar sesión"
     },
-    "requestEvent": {
-      "de": "Event anfragen",
-      "en": "Enquire about an event",
-      "es": "Consultar un evento"
-    },
-    "learnMore": {
-      "de": "Mehr erfahren",
-      "en": "Learn more",
-      "es": "Saber más"
-    },
-    "lastUpdated": {
-      "de": "Stand",
-      "en": "Last updated",
-      "es": "Última actualización"
+    "requestQuote": {
+      "de": "Angebot anfragen",
+      "en": "Request a quote",
+      "es": "Pedir presupuesto"
     }
   }
 }

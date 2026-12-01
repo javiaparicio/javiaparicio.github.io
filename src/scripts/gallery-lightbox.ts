@@ -54,9 +54,30 @@ function initGallery(gallery: Element): void {
     overlay.setAttribute('aria-label', `${index + 1} ${labels.of} ${slides.length}`);
   };
 
+  const trapFocus = (e: KeyboardEvent) => {
+    if (!overlay) return;
+    const focusable = Array.from(
+      overlay.querySelectorAll<HTMLElement>('a[href], button:not(.lb__backdrop)'),
+    );
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (!first || !last) return;
+    const active = document.activeElement;
+    const outside = !overlay.contains(active);
+    if (e.shiftKey && (active === first || outside)) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && (active === last || outside)) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+
   const onKey = (e: KeyboardEvent) => {
     if (!open) return;
-    if (e.key === 'Escape') {
+    if (e.key === 'Tab') {
+      trapFocus(e);
+    } else if (e.key === 'Escape') {
       e.preventDefault();
       close();
     } else if (e.key === 'ArrowRight') {
@@ -139,7 +160,7 @@ function initGallery(gallery: Element): void {
   };
 
   gallery
-    .querySelectorAll<HTMLButtonElement>('.gallery__trigger, .masonry-gallery__trigger')
+    .querySelectorAll<HTMLButtonElement>('.masonry-gallery__trigger')
     .forEach((btn) => {
       btn.addEventListener('click', () => openAt(Number(btn.dataset.index ?? 0)));
     });

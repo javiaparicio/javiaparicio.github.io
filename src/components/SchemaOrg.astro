@@ -3,7 +3,7 @@ import type { Locale } from '../lib/i18n';
 import { LOCALE_META } from '../lib/i18n';
 import { BUSINESS_ID, WEBSITE_ID, jsonLd, type Faq } from '../lib/schema';
 import { SITE } from '../lib/site';
-import { googleReviews } from '../data/reviews';
+import { priceRange, pricingPackages } from '../content/pages/pricing-packages';
 
 /** The only JSON-LD block on the page: business, website, page, breadcrumbs and FAQs in one @graph. */
 interface Props {
@@ -14,14 +14,9 @@ interface Props {
   breadcrumbs?: { name: string; url: string }[];
   /** Must match the visible FAQ text on the page exactly. */
   faqs?: Faq[];
-  /**
-   * Adds aggregateRating to the business node. Off everywhere: Google does not allow
-   * marking up third-party (Google Business) reviews or self-serving LocalBusiness ratings.
-   */
-  hasReviews?: boolean;
 }
 
-const { lang, pageType, pageName, breadcrumbs = [], faqs = [], hasReviews = false } = Astro.props;
+const { lang, pageType, pageName, breadcrumbs = [], faqs = [] } = Astro.props;
 
 const inLanguage = LOCALE_META[lang].htmlLang;
 const pageUrl = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
@@ -30,15 +25,6 @@ const logo = `${SITE.url}/assets/brand/javiAparicioFotoLogo.webp`;
 const catalog = {
   en: {
     name: 'Photography Services',
-    portrait: [
-      'LinkedIn & Business Portrait',
-      '30-minute guided studio session in Bern, 1 outfit change, live selection, 3 retouched photos + LinkedIn crop, 48-72h delivery.',
-    ],
-    branding: [
-      'Personal Branding',
-      '90-minute studio and/or outdoor session in Bern, multiple outfit changes, from 10 retouched photos.',
-    ],
-    teams: ['Teams & Companies', 'On-site or studio corporate portraits and team photography in Bern.'],
     events: [
       'Event Photography',
       'Professional photography for corporate events, concerts, and cultural festivals in Bern and Switzerland.',
@@ -46,15 +32,6 @@ const catalog = {
   },
   de: {
     name: 'Fotografie-Dienstleistungen',
-    portrait: [
-      'Business- & LinkedIn-Porträt',
-      '30 Minuten geführtes Studio-Shooting in Bern, 1 Outfit-Wechsel, gemeinsame Bildauswahl, 3 retuschierte Fotos + LinkedIn-Zuschnitt, Lieferung in 48–72 Std.',
-    ],
-    branding: [
-      'Personal Branding',
-      '90 Minuten Studio- und/oder Outdoor-Shooting in Bern, mehrere Outfit-Wechsel, ab 10 retuschierten Fotos.',
-    ],
-    teams: ['Teams & Unternehmen', 'Business-Porträts und Teamfotos vor Ort in Bern oder im Studio.'],
     events: [
       'Eventfotografie',
       'Professionelle Eventfotografie für Firmenanlässe, Konzerte und Kulturfestivals in Bern und der Schweiz.',
@@ -62,25 +39,16 @@ const catalog = {
   },
   es: {
     name: 'Servicios de fotografía',
-    portrait: [
-      'Retrato Profesional y LinkedIn',
-      'Sesión guiada de 30 minutos en estudio en Berna, 1 cambio de vestuario, selección en pantalla, 3 fotos retocadas + recorte para LinkedIn, entrega en 48–72 h.',
-    ],
-    branding: [
-      'Marca Personal',
-      'Sesión de 90 minutos en estudio y/o exterior en Berna, varios cambios de vestuario, desde 10 fotos retocadas.',
-    ],
-    teams: ['Equipos y Empresas', 'Retratos corporativos y fotos de equipo en oficinas de Berna o en estudio.'],
     events: [
-      'Fotografía de Eventos',
+      'Fotografía de eventos',
       'Fotografía profesional para eventos corporativos, conciertos y festivales culturales en Berna y Suiza.',
     ],
   },
-} satisfies Record<Locale, { name: string } & Record<'portrait' | 'branding' | 'teams' | 'events', [string, string]>>;
+} satisfies Record<Locale, { name: string; events: [string, string] }>;
 
 const t = catalog[lang];
 
-const service = ([name, description]: [string, string]) => ({
+const service = (name: string, description: string) => ({
   '@type': 'Service',
   name,
   description,
@@ -88,11 +56,13 @@ const service = ([name, description]: [string, string]) => ({
   areaServed: { '@type': 'City', name: 'Bern' },
 });
 
-const fromChf = (minPrice: string) => ({
-  '@type': 'PriceSpecification',
-  minPrice,
-  priceCurrency: 'CHF',
-});
+const packageOffers = pricingPackages.map((pkg) => ({
+  '@type': 'Offer',
+  ...(pkg.priceFrom
+    ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: String(pkg.price), priceCurrency: pkg.currency } }
+    : { price: String(pkg.price), priceCurrency: pkg.currency }),
+  itemOffered: service(pkg.name[lang], pkg.includes[lang].join(', ')),
+}));
 
 const business = {
   '@type': ['ProfessionalService', 'Organization'],
@@ -102,19 +72,19 @@ const business = {
   url: `${SITE.url}/`,
   logo,
   image: logo,
-  priceRange: 'CHF 150 - CHF 600',
+  priceRange,
   currenciesAccepted: 'CHF',
   address: {
     '@type': 'PostalAddress',
     streetAddress: SITE.street,
     addressLocality: SITE.city,
     postalCode: SITE.postalCode,
-    addressCountry: 'CH',
+    addressCountry: SITE.country,
   },
   areaServed: { '@type': 'City', name: 'Bern' },
   knowsLanguage: ['de', 'en', 'es'],
   sameAs: [
-    'https://maps.app.goo.gl/DaCMiAwSyeWQKWUCA',
+    SITE.maps,
     'https://www.linkedin.com/company/javi-aparicio-foto',
     'https://www.instagram.com/javiapariciofoto/',
     'https://litmind.com/javiaparicio',
@@ -128,21 +98,8 @@ const business = {
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: t.name,
-    itemListElement: [
-      { '@type': 'Offer', price: '150', priceCurrency: 'CHF', itemOffered: service(t.portrait) },
-      { '@type': 'Offer', priceSpecification: fromChf('350'), itemOffered: service(t.branding) },
-      { '@type': 'Offer', priceSpecification: fromChf('350'), itemOffered: service(t.teams) },
-      { '@type': 'Offer', itemOffered: service(t.events) },
-    ],
+    itemListElement: [...packageOffers, { '@type': 'Offer', itemOffered: service(...t.events) }],
   },
-  aggregateRating: hasReviews
-    ? {
-        '@type': 'AggregateRating',
-        ratingValue: googleReviews.rating.toFixed(1),
-        reviewCount: String(googleReviews.total),
-        bestRating: '5',
-      }
-    : undefined,
 };
 
 const website = {

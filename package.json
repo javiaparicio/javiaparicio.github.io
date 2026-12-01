@@ -7,11 +7,10 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/generate-contact-json.mjs",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro",
-    "generate:contact": "node scripts/generate-contact-json.mjs"
+    "check": "astro check",
+    "astro": "astro"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
@@ -20,5 +19,9 @@
   },
   "allowScripts": {
     "esbuild": true
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
   }
 }

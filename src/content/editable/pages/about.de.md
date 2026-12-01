@@ -9,9 +9,9 @@ Ich bin Mitglied im SSM (Schweizer Syndikat Medienschaffender).
 Mein Schwerpunkt liegt auf Porträts. Ich erstelle vor allem:
 
 - Professionelle Porträts
-- Fotografie für LinkedIn und Webseiten
+- Businessfotos für LinkedIn, Bewerbung und Webseite
 - Personal Branding
-- Porträts für Teams und kleine Unternehmen
+- Firmenfotos für Teams und kleine Unternehmen
 
 Ziel ist eine starke Darstellung für Online-Präsenz und professionelle Kommunikation, für Einzelpersonen und für Teams.
 
@@ -35,6 +35,6 @@ Ein klares, professionelles und ehrliches Bild hilft, Vertrauen aufzubauen. Das 
 
 ## Arbeiten wir zusammen?
 
-Wenn Sie eine Portrait-Session in Bern brauchen und wissen möchten, ob wir zusammenpassen, schreiben Sie mir und erzählen Sie mir, was Sie brauchen.
+Wenn Sie eine Porträt-Session in Bern brauchen und wissen möchten, ob wir zusammenpassen, schreiben Sie mir und erzählen Sie mir, was Sie brauchen.
 
 <a href="{{contact}}" class="button">Session anfragen</a>

@@ -79,14 +79,12 @@ export async function getProjectImages(
   for (const entry of entries) {
     const mod = await IMAGE_GLOB[entry.path]!();
     const caption = captions?.[entry.filename];
-    const label = captionLabel(caption, locale) || fallbackAlt.trim();
-    const captionHtml = renderCaptionHtml(label, caption?.url);
-    const cleanAlt = label;
+    const label = captionLabel(caption, locale);
     images.push({
       filename: entry.filename,
       src: mod.default,
-      alt: cleanAlt,
-      captionHtml,
+      alt: label || fallbackAlt.trim(),
+      captionHtml: renderCaptionHtml(label, caption?.url),
     });
   }
   return images;

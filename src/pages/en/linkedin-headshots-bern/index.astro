@@ -1,98 +1,56 @@
 ---
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Testimonials from '../../../components/Testimonials.astro';
 import { contactHref, getPagePath, LANDING_PATHS } from '../../../lib/routes';
 import { SITE } from '../../../lib/site';
-import portraitShirt from '../../../content/projects/portraits/images/27.webp';
-import portraitBlazer from '../../../content/projects/portraits/images/24.webp';
-import portraitSmile from '../../../content/projects/portraits/images/05.webp';
-import portraitBlazerDark from '../../../content/projects/portraits/images/08.webp';
-import portraitBlouse from '../../../content/projects/portraits/images/25.webp';
-import portraitSuspenders from '../../../content/projects/portraits/images/07.webp';
+import copy from '../../../content/editable/landing-linkedin.json';
+import {
+  applyPriceTokens,
+  getPackage,
+  priceLabel,
+  pricingPackagesNote,
+} from '../../../content/pages/pricing-packages';
 
 const path = LANDING_PATHS.linkedinHeadshotsBern;
 const contactPath = contactHref('en', 'linkedin');
+const pkg = getPackage('professional-portrait');
 
-const gallery = [
-  { src: portraitShirt, alt: 'Natural LinkedIn portrait of a male professional in a shirt, arms crossed, Bern studio' },
-  { src: portraitBlazer, alt: 'Business portrait of a smiling woman in a navy blazer against a light studio background in Bern' },
-  { src: portraitSmile, alt: 'Relaxed LinkedIn headshot of a smiling man in a casual shirt on a dark studio background' },
-  { src: portraitBlazerDark, alt: 'Professional portrait of a woman in a black double-breasted blazer, Bern studio' },
-  { src: portraitBlouse, alt: 'Seated business portrait of a woman in a light blue blouse on a grey background' },
-  { src: portraitSuspenders, alt: 'Black-and-white portrait of a smiling man in a white shirt and suspenders' },
-];
+const portraitFiles = import.meta.glob<{ default: ImageMetadata }>(
+  '../../../content/projects/portraits/images/*.webp',
+  { eager: true },
+);
 
-const steps = [
-  {
-    title: 'Quick Prep & Arrival',
-    text: 'Tell me what role or industry you are targeting. Bring 1–2 outfit options to my studio in Bern (3014) so we can match the right background and lighting.',
-  },
-  {
-    title: 'Guided Shooting (No Posing Skills Needed)',
-    text: 'We take our time with relaxed coaching on posture, expression, and angles. You review the shots live on screen as we go—no guesswork.',
-  },
-  {
-    title: 'Fast Delivery Ready for LinkedIn',
-    text: 'We pick your top 3 favorites together before you leave. Within 48–72 hours, you receive retouched high-resolution files plus a ready-to-upload LinkedIn crop.',
-  },
-];
+const gallery = copy.gallery.map(({ file, alt }) => {
+  const mod = portraitFiles[`../../../content/projects/portraits/images/${file}`];
+  if (!mod) throw new Error(`landing-linkedin.json: missing portrait image ${file}`);
+  return { src: mod.default, alt };
+});
 
-const includes = [
-  '30-minute guided studio session in Bern',
-  '1 outfit change',
-  'Live image selection together on screen',
-  '3 retouched high-resolution photos (+ LinkedIn-ready crop)',
-  'Fast delivery within 48–72 hours',
-];
-
-const faq = [
-  {
-    question: 'What should I wear for a LinkedIn headshot?',
-    answer:
-      'Solid colors and well-fitted layers (such as a blazer, shirt, or clean knitwear) work best and keep the focus on your face. Avoid busy patterns, thin stripes, or large logos. You can bring one extra outfit so we can shoot two distinct looks.',
-  },
-  {
-    question: 'I usually feel awkward in front of a camera. Is that a problem?',
-    answer:
-      'Not at all—most of my clients say the exact same thing before we start. You do not need any posing experience. I guide you step by step with natural prompts and show you the results on screen during the session so you can relax and see how good you look.',
-  },
-  {
-    question: 'Can I wear glasses during the shoot?',
-    answer:
-      'Yes. If you wear glasses daily, you should wear them in your LinkedIn photo so people recognize you. I adjust the studio lighting angles specifically to avoid distracting reflections on your lenses.',
-  },
-  {
-    question: 'How fast will I receive my finished photos?',
-    answer:
-      'Your 3 selected images are professionally retouched (natural skin tones, stray hairs, lighting balance) and delivered digitally within 48 to 72 hours, in both full resolution and an optimized square crop for LinkedIn.',
-  },
-];
+const faq = copy.faq;
 ---
 
 <BaseLayout
   locale="en"
-  title="LinkedIn Headshots & Portraits in Bern"
-  description="Natural, guided LinkedIn headshots in Bern. Own studio in 3014 Bern, CHF 150, live image selection and delivery in 48–72 hours."
+  title={copy.title}
+  description={applyPriceTokens(copy.description)}
   alternates={{ en: path }}
   langLinks={{ de: getPagePath('home', 'de'), en: path, es: getPagePath('home', 'es') }}
   faqs={faq}
 >
   <div class="container page-block page-block--last">
     <header class="page-header landing-hero">
-      <p class="eyebrow">Studio &amp; On-Location in Bern · English-Speaking Photographer</p>
-      <h1>LinkedIn Headshots &amp; Business Portraits in Bern</h1>
-      <p class="lead">
-        Look approachable, confident, and credible—even if you hate being in front of a camera. Guided
-        30-minute studio sessions in Bern with live image selection and delivery in 48–72 hours.
-      </p>
+      <p class="eyebrow">{copy.eyebrow}</p>
+      <h1>{copy.heading}</h1>
+      <p class="lead">{copy.lead}</p>
       <div class="cta-row">
-        <a class="btn" href={contactPath}>Book your session</a>
-        <a class="btn btn--ghost" href="#pricing">See pricing &amp; details</a>
+        <a class="btn" href={contactPath}>{copy.ctaBook}</a>
+        <a class="btn btn--ghost" href="#pricing">{copy.ctaPricing}</a>
       </div>
     </header>
 
-    <section class="page-block" aria-label="Selected LinkedIn and business portraits">
+    <section class="page-block" aria-label={copy.galleryLabel}>
       <div class="landing-gallery">
         {
           gallery.map((image, index) => (
@@ -114,12 +72,12 @@ const faq = [
     </section>
 
     <section class="page-block">
-      <h2 class="section-title">How a 30-Minute Session Works</h2>
+      <h2 class="section-title">{copy.stepsTitle}</h2>
       <ol class="landing-steps">
         {
-          steps.map((step, index) => (
+          copy.steps.map((step, index) => (
             <li class="landing-steps__item">
-              <p class="landing-steps__number">Step {index + 1}</p>
+              <p class="landing-steps__number">{copy.stepLabel} {index + 1}</p>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
             </li>
@@ -129,17 +87,17 @@ const faq = [
     </section>
 
     <section class="page-block" id="pricing">
-      <h2 class="section-title">Transparent Pricing</h2>
+      <h2 class="section-title">{copy.pricingTitle}</h2>
       <article class="landing-package">
-        <h3 class="landing-package__name">LinkedIn &amp; Business Portrait</h3>
-        <p class="landing-package__price">CHF 150</p>
+        <h3 class="landing-package__name">{pkg.name.en}</h3>
+        <p class="landing-package__price">{priceLabel(pkg, 'en')}</p>
         <ul class="landing-package__includes">
-          {includes.map((item) => <li>{item}</li>)}
+          {pkg.includes.en.map((item) => <li>{item}</li>)}
         </ul>
-        <p class="landing-package__note">Additional retouched photos: CHF 35 each</p>
-        <p class="landing-package__note">Final price (exempt from VAT pursuant to Art. 10 para. 2 Swiss MWSTG).</p>
+        <p class="landing-package__note">{pkg.note.en}</p>
+        <p class="landing-package__note">{pricingPackagesNote.en}</p>
         <div class="cta-row">
-          <a class="btn" href={contactPath}>Book this package</a>
+          <a class="btn" href={contactPath}>{copy.packageCta}</a>
         </div>
       </article>
     </section>
@@ -149,7 +107,7 @@ const faq = [
     </div>
 
     <section class="page-block">
-      <h2 class="section-title">Frequently Asked Questions</h2>
+      <h2 class="section-title">{copy.faqTitle}</h2>
       <div class="landing-faq">
         {
           faq.map((item) => (
@@ -163,13 +121,10 @@ const faq = [
     </section>
 
     <section class="landing-cta">
-      <h2 class="section-title">Ready to update your LinkedIn profile?</h2>
-      <p class="landing-cta__text">
-        Sessions are available in German, English, or Spanish at my studio in Bern. Send a quick message with
-        your preferred days and I will get back to you within 24 hours.
-      </p>
+      <h2 class="section-title">{copy.closingTitle}</h2>
+      <p class="landing-cta__text">{copy.closingText}</p>
       <div class="cta-row">
-        <a class="btn" href={contactPath}>Contact &amp; Book</a>
+        <a class="btn" href={contactPath}>{copy.closingCta}</a>
         <a class="btn btn--ghost" href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
       </div>
     </section>

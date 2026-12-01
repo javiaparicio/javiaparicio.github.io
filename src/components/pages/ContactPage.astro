@@ -14,8 +14,6 @@ interface Props {
 
 const { locale } = Astro.props;
 const introHtml = pageCopy.contact[locale];
-const telegramUrl =
-  SITE.social.find((s) => s.name === 'Telegram')?.url ?? 'https://t.me/javiapariciofoto';
 ---
 
 <BaseLayout locale={locale} pageKey="contact">
@@ -62,7 +60,7 @@ const telegramUrl =
             <dd>
               <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
               {' · '}
-              <a href={telegramUrl} target="_blank" rel="noopener noreferrer">Telegram</a>
+              <a href={SITE.telegram} target="_blank" rel="noopener noreferrer">Telegram</a>
             </dd>
           </div>
         </dl>

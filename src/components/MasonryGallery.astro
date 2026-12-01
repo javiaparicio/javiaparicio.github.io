@@ -1,11 +1,7 @@
 ---
 import type { OptimizedSlide } from '../lib/images';
 import { buildLightboxPayload } from '../lib/lightbox';
-import {
-  DEFAULT_MASONRY_BREAKPOINTS,
-  DEFAULT_MASONRY_GAP_PX,
-  type MasonryBreakpoint,
-} from '../lib/masonry/index.ts';
+import { jsonLd } from '../lib/schema';
 import type { Locale } from '../lib/i18n';
 import { ui } from '../lib/ui';
 import '../styles/lightbox.css';
@@ -13,45 +9,16 @@ import '../styles/lightbox.css';
 interface Props {
   /** Pre-optimized slides (from `optimizeGalleryImages` / project resolver). */
   slides: OptimizedSlide[];
-  /** Uniform gap between items (px). Also exposed as `--masonry-gap`. */
-  gap?: number;
-  /** Column breakpoints keyed by minimum container width. */
-  breakpoints?: MasonryBreakpoint[];
-  /** Optional max content width inside the gallery element. */
-  maxWidth?: number;
+  locale: Locale;
   /** First N images use loading="eager" (+ fetchpriority on the first). */
   eagerCount?: number;
-  /** Show figcaptions when captionHtml is set. */
+  /** Show figcaptions when captionHtml is set (the lightbox always shows them). */
   showCaptions?: boolean;
-  /** Locale for lightbox chrome (required when enableLightbox is true). */
-  locale?: Locale;
-  /** Wire the existing project lightbox behavior. */
-  enableLightbox?: boolean;
-  /** Accessible name for the gallery region. */
-  ariaLabel?: string;
-  /** Extra class on the root element. */
-  class?: string;
 }
 
-const {
-  slides,
-  gap = DEFAULT_MASONRY_GAP_PX,
-  breakpoints = DEFAULT_MASONRY_BREAKPOINTS,
-  maxWidth,
-  eagerCount = 2,
-  showCaptions = true,
-  locale,
-  enableLightbox = false,
-  ariaLabel,
-  class: className,
-} = Astro.props;
+const { slides, locale, eagerCount = 2, showCaptions = true } = Astro.props;
 
-const breakpointsJson = JSON.stringify(breakpoints);
-
-const lightboxPayload =
-  enableLightbox && locale
-    ? JSON.stringify(buildLightboxPayload(slides, locale))
-    : null;
+const lightboxPayload = jsonLd(buildLightboxPayload(slides, locale));
 
 /** sizes aligned with column breakpoints (approx vw per column). */
 const sizes =
@@ -60,20 +27,8 @@ const sizes =
 
 {
   slides.length > 0 && (
-    <div
-      class:list={['masonry-gallery', className]}
-      data-masonry-gallery
-      data-gap={gap}
-      data-breakpoints={breakpointsJson}
-      {...(typeof maxWidth === 'number' ? { 'data-max-width': maxWidth } : {})}
-      {...(enableLightbox ? { 'data-gallery': true } : {})}
-      style={`--masonry-gap: ${gap}px;${typeof maxWidth === 'number' ? ` max-width: ${maxWidth}px;` : ''}`}
-      role="region"
-      aria-label={ariaLabel}
-    >
-      {lightboxPayload && (
-        <script type="application/json" data-lightbox-json set:html={lightboxPayload} />
-      )}
+    <div class="masonry-gallery" data-masonry-gallery data-gallery>
+      <script type="application/json" data-lightbox-json set:html={lightboxPayload} />
       {slides.map((slide, index) => {
         const hasCaption = Boolean(showCaptions && slide.captionHtml);
         return (
@@ -85,40 +40,24 @@ const sizes =
             data-height={slide.height}
             data-has-caption={hasCaption ? '1' : '0'}
           >
-            {enableLightbox && locale ? (
-              <button
-                type="button"
-                class="masonry-gallery__trigger"
-                data-index={index}
-                aria-label={`${ui.gallery.open[locale]}: ${slide.alt || index + 1}`}
-              >
-                <img
-                  src={slide.thumbSrc}
-                  srcset={slide.srcset}
-                  sizes={sizes}
-                  width={slide.width}
-                  height={slide.height}
-                  alt={slide.alt}
-                  loading={index < eagerCount ? 'eager' : 'lazy'}
-                  decoding="async"
-                  {...(index === 0 ? { fetchpriority: 'high' } : {})}
-                />
-              </button>
-            ) : (
-              <div class="masonry-gallery__frame">
-                <img
-                  src={slide.thumbSrc}
-                  srcset={slide.srcset}
-                  sizes={sizes}
-                  width={slide.width}
-                  height={slide.height}
-                  alt={slide.alt}
-                  loading={index < eagerCount ? 'eager' : 'lazy'}
-                  decoding="async"
-                  {...(index === 0 ? { fetchpriority: 'high' } : {})}
-                />
-              </div>
-            )}
+            <button
+              type="button"
+              class="masonry-gallery__trigger"
+              data-index={index}
+              aria-label={`${ui.gallery.open[locale]}: ${slide.alt || index + 1}`}
+            >
+              <img
+                src={slide.thumbSrc}
+                srcset={slide.srcset}
+                sizes={sizes}
+                width={slide.width}
+                height={slide.height}
+                alt={slide.alt}
+                loading={index < eagerCount ? 'eager' : 'lazy'}
+                decoding="async"
+                {...(index === 0 ? { fetchpriority: 'high' } : {})}
+              />
+            </button>
             {hasCaption && (
               <figcaption class="masonry-gallery__caption" set:html={slide.captionHtml} />
             )}
@@ -131,6 +70,7 @@ const sizes =
 
 <style>
   .masonry-gallery {
+    /* Must match DEFAULT_MASONRY_GAP_PX (used by the packer once JS runs). */
     --masonry-gap: 12px;
     position: relative;
     width: 100%;
@@ -158,8 +98,7 @@ const sizes =
     margin: 0;
   }
 
-  .masonry-gallery__trigger,
-  .masonry-gallery__frame {
+  .masonry-gallery__trigger {
     display: block;
     width: 100%;
     padding: 0;
@@ -168,14 +107,10 @@ const sizes =
     background: transparent;
     box-shadow: none;
     overflow: hidden;
-  }
-
-  .masonry-gallery__trigger {
     cursor: zoom-in;
   }
 
-  .masonry-gallery__trigger img,
-  .masonry-gallery__frame img {
+  .masonry-gallery__trigger img {
     display: block;
     width: 100%;
     height: auto;
@@ -201,12 +136,5 @@ const sizes =
 
 <script>
   import '../scripts/masonry-gallery';
+  import '../scripts/gallery-lightbox';
 </script>
-
-{
-  enableLightbox && (
-    <script>
-      import '../scripts/gallery-lightbox';
-    </script>
-  )
-}

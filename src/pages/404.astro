@@ -16,7 +16,7 @@ import img404 from '../assets/brand/404.webp';
     <link rel="icon" href="/favicons/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicons/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png" />
-    <style is:inline>
+    <style is:global>
       .error-layout {
         min-height: 100vh;
         display: flex;
@@ -72,7 +72,7 @@ import img404 from '../assets/brand/404.webp';
   </head>
   <body>
     <main class="error-layout" id="error-main">
-      <a href="/" class="error-layout__image" id="error-home-link">
+      <a href="/" class="error-layout__image" id="error-home-link" tabindex="-1" aria-hidden="true">
         <img
           src={img404.src}
           alt=""
@@ -110,7 +110,7 @@ import img404 from '../assets/brand/404.webp';
     </main>
     <script>
       const path = window.location.pathname || '/';
-      let lang = 'de';
+      let lang: 'de' | 'en' | 'es' = 'de';
       if (path === '/en' || path.indexOf('/en/') === 0) lang = 'en';
       else if (path === '/es' || path.indexOf('/es/') === 0) lang = 'es';
 

@@ -53,9 +53,11 @@ Day-to-day wording lives in **`src/content/editable/`** (JSON + Markdown). You d
 | Edit | Open |
 |------|------|
 | **Sobre mí, Contacto, Precios, Gracias** | `pages/*.md` |
+| **Impressum, AGB, Datenschutz** | `pages/legal.*.md`, `pages/terms.*.md`, `pages/privacy.*.md` |
 | Buttons, nav, home, form labels | `ui.json` |
 | Tab titles + SEO + visible H1s | `meta.json` |
-| Price packages + FAQ | `pricing.json` |
+| Price packages + FAQ (single source for every price on the site) | `pricing.json` |
+| English LinkedIn landing page | `landing-linkedin.json` |
 | Address / phone / email | `src/data/contact.json` (not copy) |
 
 Keep `de`, `en` and `es` in sync. Details: `src/content/editable/README.md`.
@@ -93,12 +95,6 @@ Optional override in `project.md`:
 cover: 03.jpg
 ```
 
-### Featured projects (homepage)
-
-```yaml
-featured: true
-```
-
 ### Drafts
 
 ```yaml
@@ -132,7 +128,7 @@ EN/ES use short paths under `/en/` and `/es/` (e.g. `/en/pricing/`, `/es/precios
 
 ```text
 src/content/projects/
-├── portraits/     # main portfolio (featured)
+├── portraits/     # main portfolio
 │   ├── project.md
 │   └── images/
 └── events/        # secondary
@@ -153,7 +149,6 @@ Requires Node.js 22+.
 ## Development
 
 ```bash
-npm run generate:contact   # once, or automatically via prebuild
 npm run dev
 ```
 
@@ -198,16 +193,14 @@ description:
   en: Short description
   es: Descripción breve
 
-# portraits | personal-branding | teams | editorial | other
+# Label on project cards: portraits | other (keys of `categories` in ui.json)
 category: portraits
 
 # Optional metadata
-location: Bern
-date: 2026-01-15          # optional; sorts featured lists when present
+date: 2026-01-15          # optional; newer projects are listed first
 cover: "01.webp"          # optional; defaults to first image after numeric sort
 
 # Flags (schema defaults shown)
-featured: false           # default: false
 draft: false              # default: false — omit from public listings when true
 layout: masonry           # default: masonry (only supported gallery layout)
 showCaptions: true        # default: true — set false to hide figcaptions
@@ -236,7 +229,9 @@ captions:
 ---
 ```
 
-3. Commit and push. Dedicated gallery URLs exist for `portraits` and `events`; other slugs fall back under `/portfolio/{slug}/` once a page is added.
+3. Give the project a page: add a page key and its localized paths in `src/lib/routes.ts` (`PROJECT_PAGE`, `PAGE_PATHS`), its titles in `meta.json`, and the three route files under `src/pages/`. The build fails with a clear message if a project has no page.
+
+4. Commit and push.
 
 | Project slug | DE | EN | ES |
 |--------------|----|----|----|
@@ -257,7 +252,6 @@ Portfolio index: `/portfolio/` (and `/en/portfolio/`, `/es/portfolio/`).
 
 **Day-to-day copy** (edit without TypeScript): `src/content/editable/` — see that folder’s README.
 
-Legal: `src/content/legal/`  
 Routes: `src/lib/routes.ts`
 
 hreflang, canonical URLs, Open Graph locales and the sitemap are generated at build time.
@@ -266,11 +260,13 @@ hreflang, canonical URLs, Open Graph locales and the sitemap are generated at bu
 
 ## Contact & business data
 
-Edit `src/data/contact.json` (owner, address, CHE, email, phone, VAT note).
-
-Email and phone are **not** embedded in HTML. The build writes an obfuscated `public/contact.json` (Base64) loaded only in the browser. `robots.txt` disallows that file.
+Edit `src/data/contact.json` (owner, address, CHE, email, phone, VAT note). Markdown pages can insert these values with `{{email}}`, `{{phone}}`, `{{business_name}}`, `{{owner}}`, `{{address}}`, `{{che}}`, `{{legal_form}}` and `{{mwst}}`.
 
 Contact form: Formspree (`src/lib/site.ts` → `formspree`).
+
+## Content Security Policy
+
+`astro.config.mjs` → `security.csp`. GitHub Pages cannot send headers, so Astro writes the policy as a `<meta>` tag with hashes for its own inline styles. Only same-origin scripts, Cloudflare Web Analytics and the Formspree form are allowed. Do not add inline `<script>` blocks, `style="…"` attributes or third-party embeds without updating the policy. The policy is not applied in `npm run dev`; check it with `npm run build && npm run preview`.
 
 ---
 
@@ -279,7 +275,7 @@ Contact form: Formspree (`src/lib/site.ts` → `formspree`).
 Push to `main` → `.github/workflows/deploy.yml`:
 
 1. Install dependencies  
-2. Generate `contact.json`  
+2. Type check (`astro check`)  
 3. Build Astro  
 4. Upload `dist/`  
 5. Deploy to GitHub Pages  
@@ -321,8 +317,7 @@ src/
   content/editable/     # JSON + Markdown texts (edit here)
   content/projects/     # folders = galleries
   content/pages/        # thin loaders (do not edit for copy)
-  content/legal/        # Impressum, AGB, Datenschutz
-  components/           # Gallery, layout chrome, page templates
+  components/           # MasonryGallery, layout chrome, page templates
   layouts/BaseLayout.astro
   lib/                  # i18n, routes, image discovery, SEO helpers
   pages/                # DE routes
@@ -330,7 +325,7 @@ src/
   pages/es/             # Spanish
   styles/global.css
   data/contact.json
-public/                 # CNAME, robots, favicons, contact.json (generated)
+public/                 # CNAME, robots, favicons
 .github/workflows/      # Pages deploy
 ```
 
@@ -345,6 +340,6 @@ public/                 # CNAME, robots, favicons, contact.json (generated)
 | Command | Purpose |
 |---------|---------|
 | `npm run dev` | Local development |
-| `npm run build` | Production build (`prebuild` generates contact.json) |
+| `npm run build` | Production build |
 | `npm run preview` | Preview `dist/` |
-| `npm run generate:contact` | Write obfuscated `public/contact.json` |
+| `npm run check` | Type check (`astro check`), also run in CI |

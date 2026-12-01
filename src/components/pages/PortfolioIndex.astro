@@ -4,7 +4,7 @@ import { getProjectBySlug, resolveProject } from '../../lib/projects';
 import { getPagePath } from '../../lib/routes';
 import { ui } from '../../lib/ui';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Gallery from '../Gallery.astro';
+import MasonryGallery from '../MasonryGallery.astro';
 import ProjectCard from '../ProjectCard.astro';
 
 interface Props {
@@ -17,7 +17,7 @@ const portraitsEntry = await getProjectBySlug('portraits');
 const eventsEntry = await getProjectBySlug('events');
 
 if (!portraitsEntry) {
-  return Astro.redirect(getPagePath('home', locale));
+  throw new Error('Missing or draft project: src/content/projects/portraits/project.md');
 }
 
 const portraits = await resolveProject(portraitsEntry, locale);
@@ -31,7 +31,7 @@ const events = eventsEntry ? await resolveProject(eventsEntry, locale) : null;
     </header>
 
     <div class="gallery-bleed page-block">
-      <Gallery
+      <MasonryGallery
         slides={portraits.slides}
         locale={locale}
         showCaptions={false}
@@ -48,7 +48,7 @@ const events = eventsEntry ? await resolveProject(eventsEntry, locale) : null;
               href={events.href}
               title={events.title}
               description={events.description}
-              categoryLabel={ui.categories.other[locale]}
+              categoryLabel={ui.categories[events.entry.data.category][locale]}
               cover={events.cover?.src}
               coverAlt={events.cover?.alt || events.title}
             />

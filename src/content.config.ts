@@ -19,16 +19,9 @@ const projects = defineCollection({
   schema: z.object({
     title: localized,
     description: localized.optional(),
-    category: z.enum([
-      'portraits',
-      'personal-branding',
-      'teams',
-      'editorial',
-      'other',
-    ]),
-    location: z.string().optional(),
+    /** Label on project cards; keys of `categories` in ui.json. */
+    category: z.enum(['portraits', 'other']),
     date: z.coerce.date().optional(),
-    featured: z.boolean().default(false),
     draft: z.boolean().default(false),
     cover: z.string().optional(),
     layout: z.enum(['masonry']).default('masonry'),

@@ -1,6 +1,8 @@
 ---
-import type { Locale } from '../../lib/i18n';
+import { LOCALE_META, type Locale } from '../../lib/i18n';
 import { getPagePath } from '../../lib/routes';
+import { SITE } from '../../lib/site';
+import { pageDescriptions, pageTitles, ui } from '../../lib/ui';
 
 interface Props {
   locale: Locale;
@@ -8,36 +10,37 @@ interface Props {
 
 const { locale } = Astro.props;
 const photo = '/assets/images/about/001.webp';
+const social = (name: string) => SITE.social.find((s) => s.name === name)!.url;
 
 const links = [
-  { href: getPagePath('home', locale), label: 'Website', external: false },
-  { href: 'https://pixelfed.social/javifoto/', label: 'Pixelfed', external: true },
-  { href: 'https://instagram.com/javiapariciofoto/', label: 'Instagram', external: true },
+  { href: getPagePath('home', locale), label: ui.linktree.website[locale], external: false },
+  { href: social('Pixelfed'), label: 'Pixelfed', external: true },
+  { href: social('Instagram'), label: 'Instagram', external: true },
   {
     href: 'https://g.page/r/CXBGODcJ4AiGEBM/review',
-    label: 'Google review',
+    label: ui.linktree.review[locale],
     external: true,
   },
   {
     href: 'https://www.digitec.ch/en/shopping-list/Se3A9ePd5GOB4Yt3KtU8_yWyFLtMN7qQ',
-    label: 'My Digitec wishlist',
+    label: ui.linktree.wishlist[locale],
     external: true,
   },
 ];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={LOCALE_META[locale].htmlLang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Javi Aparicio Linktree</title>
-    <meta name="description" content="Links — Javi Aparicio Foto, Bern" />
+    <title>{pageTitles.linktree[locale]} | {SITE.brand}</title>
+    <meta name="description" content={pageDescriptions.linktree[locale]} />
     <meta name="robots" content="noindex, follow" />
     <link rel="icon" href="/favicons/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicons/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png" />
-    <style is:inline>
+    <style is:global>
       body {
         font-family: sans-serif;
         font-weight: 300;

@@ -1,22 +1,34 @@
 {
+  "fromLabel": {
+    "de": "Ab",
+    "en": "From",
+    "es": "Desde"
+  },
   "packages": [
     {
       "id": "professional-portrait",
+      "contactPackage": "linkedin",
       "price": 150,
+      "priceFrom": false,
       "currency": "CHF",
       "name": {
         "de": "Business- & LinkedIn-Porträt",
-        "en": "Professional Portrait & LinkedIn",
-        "es": "Retrato Profesional y LinkedIn"
+        "en": "LinkedIn & Business Portrait",
+        "es": "Retrato profesional y LinkedIn"
+      },
+      "formSummary": {
+        "de": "30 Min. · 3 Fotos",
+        "en": "30 min · 3 photos",
+        "es": "30 min · 3 fotos"
       },
       "description": {
-        "de": "Für Fachpersonen, die ein klares Bild für LinkedIn und Webseite brauchen.",
-        "en": "For professionals who need a clear image for LinkedIn and their website.",
-        "es": "Para profesionales que necesitan una imagen clara para LinkedIn y web."
+        "de": "Für Fachpersonen, die ein klares Businessfoto für LinkedIn, Bewerbung und Webseite brauchen.",
+        "en": "For professionals who need a clear headshot for LinkedIn, job applications and their website.",
+        "es": "Para profesionales que necesitan una imagen clara para LinkedIn, el currículum y su web."
       },
       "includes": {
         "de": [
-          "30 Minuten geführtes Studio-Shooting in Bern",
+          "30 Minuten geführte Studio-Session in Bern",
           "1 Outfit-Wechsel",
           "Gemeinsame Bildauswahl direkt am Bildschirm",
           "3 retuschierte hochauflösende Fotos (+ LinkedIn-Zuschnitt)",
@@ -37,11 +49,6 @@
           "Entrega rápida en 48–72 horas"
         ]
       },
-      "priceLabel": {
-        "de": "CHF 150",
-        "en": "CHF 150",
-        "es": "CHF 150"
-      },
       "note": {
         "de": "Zusätzliche retuschierte Fotos: je CHF 35",
         "en": "Additional retouched photos: CHF 35 each",
@@ -50,12 +57,14 @@
     },
     {
       "id": "personal-branding",
+      "contactPackage": "branding",
       "price": 350,
+      "priceFrom": true,
       "currency": "CHF",
       "name": {
         "de": "Personal Branding",
         "en": "Personal Branding",
-        "es": "Marca Personal"
+        "es": "Marca personal"
       },
       "description": {
         "de": "Für Coaches und Personal Brands mit mehreren Looks für Online-Präsenz.",
@@ -64,7 +73,7 @@
       },
       "includes": {
         "de": [
-          "90 Minuten Shooting (Studio und/oder Outdoor in Bern)",
+          "90 Minuten Session (Studio und/oder Outdoor in Bern)",
           "Mehrere Outfit-Wechsel & verschiedene Sets",
           "Geführtes Posing & kreative Bildregie",
           "Ab 10 retuschierten hochauflösenden Fotos",
@@ -85,11 +94,6 @@
           "Entrega en 5 días laborables"
         ]
       },
-      "priceLabel": {
-        "de": "Ab CHF 350",
-        "en": "From CHF 350",
-        "es": "Desde CHF 350"
-      },
       "note": {
         "de": "Ideal für Selbstständige, Coaches & Freelancer",
         "en": "Ideal for entrepreneurs, coaches & independent professionals",
@@ -98,15 +102,17 @@
     },
     {
       "id": "teams",
+      "contactPackage": "teams",
       "price": 350,
+      "priceFrom": true,
       "currency": "CHF",
       "name": {
         "de": "Teams & Unternehmen",
         "en": "Teams & Companies",
-        "es": "Equipos y Empresas"
+        "es": "Equipos y empresas"
       },
       "description": {
-        "de": "Für Startups und kleine Teams mit einer gemeinsamen Bildsprache.",
+        "de": "Für Startups und kleine Teams, die einheitliche Firmenfotos brauchen.",
         "en": "For startups and small teams who need a consistent visual line.",
         "es": "Para startups y equipos pequeños que necesitan una línea visual coherente."
       },
@@ -133,11 +139,6 @@
           "Presupuesto a medida según el tamaño del equipo"
         ]
       },
-      "priceLabel": {
-        "de": "Ab CHF 350",
-        "en": "From CHF 350",
-        "es": "Desde CHF 350"
-      },
       "note": {
         "de": "Unverbindliches Firmenangebot anfragen",
         "en": "Ask for a tailored corporate package",
@@ -146,9 +147,14 @@
     }
   ],
   "packagesNote": {
-    "de": "Alle Preise sind Endpreise (mehrwertsteuerbefreit gemäss Art. 10 Abs. 2 MWSTG). Keine Posing-Erfahrung erforderlich.",
-    "en": "All prices are final (exempt from VAT pursuant to Art. 10 para. 2 Swiss MWSTG). No prior posing experience needed.",
-    "es": "Todos los precios son finales (exento de IVA según el art. 10, párr. 2, de la ley suiza MWSTG). No necesita experiencia previa posando."
+    "de": "Alle Preise sind Endpreise; es wird keine Mehrwertsteuer erhoben (Art. 10 Abs. 2 MWSTG). Keine Posing-Erfahrung erforderlich.",
+    "en": "All prices are final; no VAT is charged (Art. 10 para. 2 Swiss VAT Act). No prior posing experience needed.",
+    "es": "Todos los precios son finales; no se aplica IVA (art. 10, párr. 2, de la ley suiza del IVA). No necesita experiencia previa posando."
+  },
+  "includedTitle": {
+    "de": "In allen Preisen enthalten",
+    "en": "Included in all prices",
+    "es": "Incluido en todos los precios"
   },
   "includedInAll": {
     "de": [
@@ -186,21 +192,33 @@
         "es": "¿Qué sesión encaja?"
       },
       "answer": {
-        "de": "Wenn Sie unsicher sind, schreiben Sie mir kurz, wofür Sie die Fotos brauchen (LinkedIn, Webseite, Team). Ich empfehle Ihnen das passende Paket, ohne Verpflichtung.",
-        "en": "If you are unsure, tell me what you need the photos for (LinkedIn, website, team). I will suggest the right package, with no obligation.",
-        "es": "Si tiene dudas, indíqueme para qué necesita las fotos (LinkedIn, web, equipo). Le recomiendo el paquete adecuado, sin compromiso."
+        "de": "Wenn Sie unsicher sind, schreiben Sie mir kurz, wofür Sie die Fotos brauchen (LinkedIn, Bewerbung, Webseite, Team). Ich empfehle Ihnen das passende Paket, ohne Verpflichtung.",
+        "en": "If you are unsure, tell me what you need the photos for (LinkedIn, job applications, website, team). I will suggest the right package, with no obligation.",
+        "es": "Si tiene dudas, indíqueme para qué necesita las fotos (LinkedIn, currículum, web, equipo). Le recomiendo el paquete adecuado, sin compromiso."
       }
     },
     {
       "question": {
-        "de": "Was kostet ein Portrait in Bern?",
+        "de": "Was kostet ein Porträt in Bern?",
         "en": "How much does a portrait session in Bern cost?",
         "es": "¿Cuánto cuesta un retrato en Berna?"
       },
       "answer": {
-        "de": "Business- & LinkedIn-Porträts für CHF 150, Personal Branding und Team-Sessions ab CHF 350. Alle Pakete inkl. Vorbereitung, Session, Auswahl und Bearbeitung.",
-        "en": "Professional & LinkedIn portraits for CHF 150; personal branding and team sessions from CHF 350. All packages include preparation, the session, selection and editing.",
-        "es": "Retrato profesional y LinkedIn por CHF 150; marca personal y equipos desde CHF 350. Todos los paquetes incluyen preparación, sesión, selección y edición."
+        "de": "Business- & LinkedIn-Porträts für {chf:professional-portrait}, Personal Branding und Team-Sessions ab {chf:personal-branding}. Alle Pakete inkl. Vorbereitung, Session, Auswahl und Bearbeitung.",
+        "en": "LinkedIn & business portraits for {chf:professional-portrait}; personal branding and team sessions from {chf:personal-branding}. All packages include preparation, the session, selection and editing.",
+        "es": "Retrato profesional y LinkedIn por {chf:professional-portrait}; marca personal y equipos desde {chf:personal-branding}. Todos los paquetes incluyen preparación, sesión, selección y edición."
+      }
+    },
+    {
+      "question": {
+        "de": "Wie läuft die Buchung ab?",
+        "en": "How does booking work?",
+        "es": "¿Cómo se reserva?"
+      },
+      "answer": {
+        "de": "Nach Ihrer Anfrage erhalten Sie ein schriftliches Angebot. Mit einer Anzahlung von 50 % ist der Termin fest reserviert. Umbuchen können Sie bis 48 Stunden vorher, je nach Verfügbarkeit. Die Bilder dürfen Sie privat sowie auf Ihren eigenen Websites und Profilen verwenden; alle Details stehen in den AGB.",
+        "en": "After your enquiry you receive a written quote. A 50% deposit secures your date. You can reschedule up to 48 hours before the session, subject to availability. You may use the images privately and on your own websites and profiles; all details are in the terms.",
+        "es": "Tras su consulta recibe un presupuesto por escrito. Con un depósito del 50 % la fecha queda reservada. Puede cambiar la fecha hasta 48 horas antes, según disponibilidad. Puede usar las fotos de forma privada y en sus propias webs y perfiles; todos los detalles están en las condiciones generales."
       }
     },
     {
@@ -213,6 +231,54 @@
         "de": "In meinem Studio in Bern oder an einem Ort in der Stadt, immer nach Terminvereinbarung.",
         "en": "At my studio in Bern or at a location in the city, always by appointment.",
         "es": "En mi estudio en Berna o en un lugar de la ciudad, siempre con cita previa."
+      }
+    },
+    {
+      "question": {
+        "de": "Was soll ich anziehen?",
+        "en": "What should I wear?",
+        "es": "¿Qué ropa llevo?"
+      },
+      "answer": {
+        "de": "Am besten wirken einfarbige, gut sitzende Kleidungsstücke wie Blazer, Hemd, Bluse oder schlichter Strick; so bleibt der Fokus auf Ihrem Gesicht. Vermeiden Sie kleine Muster, feine Streifen und grosse Logos. Bringen Sie gern ein zweites Outfit mit, dann fotografieren wir zwei unterschiedliche Looks.",
+        "en": "Solid colours and well-fitted layers such as a blazer, shirt, blouse or clean knitwear work best and keep the focus on your face. Avoid busy patterns, thin stripes and large logos. You can bring a second outfit so we can shoot two distinct looks.",
+        "es": "Funcionan mejor los colores lisos y las prendas que sientan bien, como americana, camisa, blusa o punto sencillo; así la atención se queda en su cara. Evite estampados recargados, rayas finas y logotipos grandes. Puede traer un segundo conjunto para hacer dos looks distintos."
+      }
+    },
+    {
+      "question": {
+        "de": "Ich fühle mich vor der Kamera unwohl. Ist das ein Problem?",
+        "en": "I feel awkward in front of a camera. Is that a problem?",
+        "es": "No me siento cómodo delante de la cámara. ¿Es un problema?"
+      },
+      "answer": {
+        "de": "Überhaupt nicht: Die meisten Menschen sagen mir das vor der Session. Posing-Erfahrung braucht es nicht. Ich führe Sie Schritt für Schritt und zeige Ihnen die Bilder schon während der Session am Bildschirm.",
+        "en": "Not at all: most of my clients say exactly that before we start. You do not need any posing experience. I guide you step by step and show you the images on screen during the session.",
+        "es": "En absoluto: la mayoría de mis clientes me lo dicen antes de empezar. No necesita experiencia posando. Le guío paso a paso y le enseño las fotos en pantalla durante la sesión."
+      }
+    },
+    {
+      "question": {
+        "de": "Kann ich mit Brille fotografiert werden?",
+        "en": "Can I wear glasses?",
+        "es": "¿Puedo llevar gafas?"
+      },
+      "answer": {
+        "de": "Ja. Wenn Sie im Alltag eine Brille tragen, sollten Sie sie auch auf dem Porträt tragen, damit man Sie wiedererkennt. Ich richte das Licht so ein, dass störende Reflexionen in den Gläsern vermieden werden.",
+        "en": "Yes. If you wear glasses every day, wear them in your portrait so people recognise you. I set up the lighting to avoid distracting reflections on the lenses.",
+        "es": "Sí. Si lleva gafas a diario, conviene llevarlas también en el retrato para que le reconozcan. Ajusto la luz para evitar reflejos molestos en los cristales."
+      }
+    },
+    {
+      "question": {
+        "de": "Wann erhalte ich die fertigen Bilder?",
+        "en": "When will I receive the finished photos?",
+        "es": "¿Cuándo recibo las fotos terminadas?"
+      },
+      "answer": {
+        "de": "Business- & LinkedIn-Porträts innerhalb von 48–72 Stunden nach der Bildauswahl, Personal Branding innerhalb von 5 Arbeitstagen. Teamfotos und Events dauern in der Regel 2 bis 4 Wochen.",
+        "en": "LinkedIn & business portraits within 48–72 hours of the image selection, personal branding within 5 business days. Team photos and events usually take 2 to 4 weeks.",
+        "es": "Retratos profesionales y de LinkedIn en 48–72 horas tras la selección; marca personal en 5 días laborables. Las fotos de equipo y los eventos suelen tardar de 2 a 4 semanas."
       }
     }
   ]

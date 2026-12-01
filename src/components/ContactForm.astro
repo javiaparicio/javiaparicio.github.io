@@ -4,6 +4,7 @@ import { applyContentTokens } from '../lib/content';
 import { getPagePath, type ContactPackage } from '../lib/routes';
 import { SITE } from '../lib/site';
 import { ui } from '../lib/ui';
+import { priceLabel, pricingPackages } from '../content/pages/pricing-packages';
 
 interface Props {
   locale: Locale;
@@ -11,9 +12,20 @@ interface Props {
 
 const { locale } = Astro.props;
 const nextUrl = new URL(getPagePath('danke', locale), SITE.url).href;
-const serviceKeys: ContactPackage[] = ['linkedin', 'branding', 'teams', 'events', 'other'];
-const telegramUrl =
-  SITE.social.find((s) => s.name === 'Telegram')?.url ?? 'https://t.me/javiapariciofoto';
+
+const packageOptions = pricingPackages.map((pkg) => {
+  const price = priceLabel(pkg, locale);
+  const details = [
+    pkg.priceFrom ? price.charAt(0).toLowerCase() + price.slice(1) : price,
+    pkg.formSummary?.[locale],
+  ].filter(Boolean);
+  return { value: pkg.contactPackage, label: `${pkg.name[locale]} (${details.join(' · ')})` };
+});
+const serviceOptions: { value: ContactPackage; label: string }[] = [
+  ...packageOptions,
+  { value: 'events', label: ui.contact.serviceOptions.events[locale] },
+  { value: 'other', label: ui.contact.serviceOptions.other[locale] },
+];
 
 const privacyHtml = applyContentTokens(ui.contact.privacy[locale], locale);
 const termsHtml = applyContentTokens(ui.contact.termsNote[locale], locale);
@@ -21,7 +33,7 @@ const directHtml = applyContentTokens(
   ui.contact.direct[locale]
     .replaceAll(
       '{{email}}',
-      `<a class="contact-protected" data-contact="email" href="#">${ui.contact.channelEmail[locale]}</a>`,
+      `<a href="mailto:${SITE.email}">${ui.contact.channelEmail[locale]}</a>`,
     )
     .replaceAll(
       '{{whatsapp}}',
@@ -29,7 +41,7 @@ const directHtml = applyContentTokens(
     )
     .replaceAll(
       '{{telegram}}',
-      `<a href="${telegramUrl}" target="_blank" rel="noopener noreferrer">${ui.contact.channelTelegram[locale]}</a>`,
+      `<a href="${SITE.telegram}" target="_blank" rel="noopener noreferrer">${ui.contact.channelTelegram[locale]}</a>`,
     ),
   locale,
 );
@@ -39,7 +51,7 @@ const directHtml = applyContentTokens(
   <label for="service">{ui.contact.service[locale]}</label>
   <select id="service" name="service" required>
     <option value="" disabled selected>{ui.contact.servicePh[locale]}</option>
-    {serviceKeys.map((key) => <option value={key}>{ui.contact.serviceOptions[locale][key]}</option>)}
+    {serviceOptions.map((option) => <option value={option.value}>{option.label}</option>)}
   </select>
 
   <label for="name">{ui.contact.name[locale]}</label>
@@ -148,21 +160,6 @@ const directHtml = applyContentTokens(
 </style>
 
 <script>
-  async function revealContact() {
-    try {
-      const res = await fetch('/contact.json', { credentials: 'same-origin' });
-      if (!res.ok) return;
-      const data = await res.json();
-      const email = atob(data.e);
-      document.querySelectorAll<HTMLAnchorElement>('[data-contact="email"]').forEach((el) => {
-        el.href = `mailto:${email}`;
-      });
-    } catch {
-      /* keep placeholders */
-    }
-  }
-  revealContact();
-
   const requested = new URLSearchParams(window.location.search).get('package');
   const service = document.querySelector<HTMLSelectElement>('#service');
   if (requested && service && Array.from(service.options).some((o) => o.value === requested)) {

@@ -1,11 +1,4 @@
 ---
-import CopyPage from '../../../components/pages/CopyPage.astro';
-import { pageCopy } from '../../../content/pages/copy';
-import { pricingPackages } from '../../../content/pages/pricing-packages';
+import PricingPage from '../../../components/pages/PricingPage.astro';
 ---
-<CopyPage
-  locale="es"
-  pageKey="pricing"
-  html={pageCopy.pricing.es}
-  packages={pricingPackages}
-/>
+<PricingPage locale="es" />

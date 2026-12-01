@@ -8,8 +8,6 @@ description:
   en: Professional portraits from the studio in Bern for LinkedIn, personal branding and teams.
   es: Retratos profesionales del estudio en Berna para LinkedIn, marca personal y equipos.
 category: portraits
-location: Bern
-featured: true
 draft: false
 layout: masonry
 cover: "15.webp"

@@ -25,9 +25,7 @@ interface Props {
   langLinks?: Partial<Record<Locale, string>>;
   /** Visible FAQs on the page, emitted as FAQPage JSON-LD. */
   faqs?: Faq[];
-  hasReviews?: boolean;
   breadcrumbs?: { name: string; url: string }[];
-  ogImage?: string;
   noindex?: boolean;
   bodyClass?: string;
 }
@@ -40,9 +38,7 @@ const {
   alternates: alternatesProp,
   langLinks,
   faqs,
-  hasReviews,
   breadcrumbs,
-  ogImage = '/og-default.webp',
   noindex = false,
   bodyClass = '',
 } = Astro.props;
@@ -69,6 +65,7 @@ const schemaPageType =
       : pageKey === 'contact'
         ? 'ContactPage'
         : 'WebPage';
+const ogImage = absoluteUrl('/og-default.webp');
 const ogLocale = LOCALE_META[locale].ogLocale;
 const htmlLang = LOCALE_META[locale].htmlLang;
 ---
@@ -107,12 +104,12 @@ const htmlLang = LOCALE_META[locale].htmlLang;
         <meta property="og:locale:alternate" content={LOCALE_META[l].ogLocale} />
       ))
     }
-    <meta property="og:image" content={absoluteUrl(ogImage)} />
+    <meta property="og:image" content={ogImage} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={absoluteUrl(ogImage)} />
+    <meta name="twitter:image" content={ogImage} />
 
     <meta name="ahrefs-site-verification" content={SITE.ahrefsSiteVerification} />
     <meta name="facebook-domain-verification" content={SITE.facebookDomainVerification} />
@@ -143,9 +140,7 @@ const htmlLang = LOCALE_META[locale].htmlLang;
       pageName={fullTitle}
       breadcrumbs={breadcrumbs}
       faqs={faqs}
-      hasReviews={hasReviews}
     />
-    <slot name="head" />
   </head>
   <body class={bodyClass}>
     <div class="site-shell">

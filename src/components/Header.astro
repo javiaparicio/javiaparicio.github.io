@@ -29,7 +29,7 @@ function langHref(target: Locale): string {
 const portfolioActive = pageKey !== undefined && ['portfolio', 'portraits', 'events'].includes(pageKey);
 ---
 
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">{ui.nav.skip[locale]}</a>
 
 <header class="site-header">
   <div class="site-header__inner container">
@@ -47,7 +47,7 @@ const portfolioActive = pageKey !== undefined && ['portfolio', 'portraits', 'eve
       />
     </a>
 
-    <nav class="site-nav" aria-label="Primary">
+    <nav class="site-nav" aria-label={ui.nav.primary[locale]}>
       <ul class="site-nav__list">
         {
           nav.map((item) => (
