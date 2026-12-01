@@ -47,7 +47,8 @@ const directHtml = applyContentTokens(
 );
 ---
 
-<form class="contact-form" action={SITE.formspree} method="POST">
+<form class="contact-form" action={SITE.form.action} method="POST" data-locale={locale}>
+  <input type="hidden" name="access_key" value={SITE.form.accessKey} />
   <label for="service">{ui.contact.service[locale]}</label>
   <select id="service" name="service" required>
     <option value="" disabled selected>{ui.contact.servicePh[locale]}</option>
@@ -61,7 +62,7 @@ const directHtml = applyContentTokens(
   <input type="text" id="company" name="company" autocomplete="organization" />
 
   <label for="email">{ui.contact.email[locale]}</label>
-  <input type="email" id="email" name="_replyto" autocomplete="email" required />
+  <input type="email" id="email" name="email" autocomplete="email" required />
 
   <label for="message">{ui.contact.message[locale]}</label>
   <textarea
@@ -78,17 +79,20 @@ const directHtml = applyContentTokens(
 
   <p class="contact-form__note" set:html={termsHtml} />
 
-  <input type="hidden" name="_subject" value={SITE.emailSubject} />
-  <input type="hidden" name="_next" value={nextUrl} />
+  <input type="hidden" name="subject" value={SITE.emailSubject} />
+  <input type="hidden" name="from_name" value={SITE.brand} />
+  <input type="hidden" name="redirect" value={nextUrl} />
   <input
-    type="text"
-    name="_gotcha"
+    type="checkbox"
+    name="botcheck"
     class="contact-form__hp"
-    value=""
     tabindex="-1"
     autocomplete="off"
     aria-hidden="true"
   />
+
+  <div class="h-captcha contact-form__captcha" data-captcha="true" data-lang={locale}></div>
+  <p class="contact-form__error" role="alert" hidden>{ui.contact.captchaRequired[locale]}</p>
 
   <button type="submit" class="btn">{ui.contact.send[locale]}</button>
   <p class="contact-form__reassure">{ui.contact.noCommitment[locale]}</p>
@@ -97,6 +101,8 @@ const directHtml = applyContentTokens(
 <div class="contact-direct">
   <p set:html={directHtml} />
 </div>
+
+<script is:inline src="https://web3forms.com/client/script.js" async defer></script>
 
 <style>
   .contact-form {
@@ -134,6 +140,14 @@ const directHtml = applyContentTokens(
     color: var(--color-ink-muted);
     margin: 0 0 1rem;
   }
+  .contact-form__captcha {
+    min-height: 78px;
+  }
+  .contact-form__error {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-ink);
+  }
   .contact-form__reassure {
     margin: 0;
     font-size: var(--text-xs);
@@ -160,6 +174,22 @@ const directHtml = applyContentTokens(
 </style>
 
 <script>
+  import { rememberFormLocale } from '../scripts/thanks-locale';
+
+  const form = document.querySelector<HTMLFormElement>('.contact-form');
+  const captchaError = form?.querySelector<HTMLElement>('.contact-form__error');
+  form?.addEventListener('submit', (event) => {
+    // No token field means the hCaptcha widget did not load; let Web3Forms decide.
+    const token = form.querySelector<HTMLTextAreaElement>('textarea[name="h-captcha-response"]');
+    if (token && !token.value) {
+      event.preventDefault();
+      if (captchaError) captchaError.hidden = false;
+      return;
+    }
+    if (captchaError) captchaError.hidden = true;
+    rememberFormLocale(form.dataset.locale ?? 'de');
+  });
+
   const requested = new URLSearchParams(window.location.search).get('package');
   const service = document.querySelector<HTMLSelectElement>('#service');
   if (requested && service && Array.from(service.options).some((o) => o.value === requested)) {

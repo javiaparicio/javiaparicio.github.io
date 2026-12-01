@@ -24,11 +24,11 @@ A través del formulario de contacto recopilamos:
 
 El formulario se envía a través de un servicio de terceros:
 
-- **Servicio**: Formspree, Inc. (EE. UU.)
+- **Servicio**: Web3Forms (Web3Creative, India), alojado en Amazon Web Services.
 - **Finalidad**: Recibir su consulta y reenviarla a nuestro correo electrónico.
-- **Datos almacenados**: Formspree almacena los datos enviados y nos los reenvía.
+- **Datos almacenados**: Web3Forms guarda los datos enviados cifrados y los elimina como máximo a los tres años.
 
-Para evitar el spam, el formulario incluye un campo invisible para las personas. Además, Formspree puede mostrar una verificación de Google reCAPTCHA (Google LLC, EE. UU.) antes del envío. En ese caso, Google recibe datos técnicos como su dirección IP e información del navegador y puede instalar cookies. Se aplican la [Política de Privacidad de Formspree](https://formspree.io/legal/privacy-policy) y la [Política de Privacidad de Google](https://policies.google.com/privacy).
+Para evitar el spam, el formulario incluye un campo invisible para las personas. Además, Web3Forms revisa cada consulta y, para ello, envía su dirección IP y su correo electrónico a los servicios CleanTalk y Akismet. Se aplica la [Política de Privacidad de Web3Forms](https://web3forms.com/privacy). Antes de enviar hay que completar una verificación de seguridad de hCaptcha (Intuition Machines, Inc., EE. UU.). hCaptcha recibe su dirección IP, datos del navegador y del dispositivo e información sobre cómo usa la verificación, y puede instalar cookies. Se aplica la [Política de Privacidad de hCaptcha](https://www.hcaptcha.com/privacy).
 
 ---
 
@@ -46,7 +46,7 @@ Al visitar este sitio o comunicarse con nosotros, pueden intervenir los siguient
 - **Cloudflare, Inc.**: DNS, proxy inverso, protección del sitio y analítica sin cookies (Cloudflare Web Analytics). **Finalidad:** entrega, seguridad, rendimiento y estadísticas técnicas agregadas. **Datos:** p. ej. dirección IP (para entrega y seguridad; no almacenada en analítica), datos del navegador y métricas agregadas sin cookies. [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/)
 - **Proton AG (Proton Mail)**: Correo para consultas del formulario y correo directo. **Finalidad:** gestión de consultas y comunicación con clientes. **Datos:** p. ej. nombre, correo electrónico, contenido del mensaje. [Proton Privacy Policy](https://proton.me/legal/privacy)
 
-Algunos proveedores tienen sede fuera de Suiza (p. ej. EE. UU.). Puede producirse una transferencia internacional; indican medidas de protección adecuadas (p. ej. cláusulas contractuales tipo).
+Algunos proveedores tienen sede fuera de Suiza (p. ej. EE. UU., India). Puede producirse una transferencia internacional; indican medidas de protección adecuadas (p. ej. cláusulas contractuales tipo).
 
 ---
 

@@ -24,11 +24,11 @@ Through the contact form we collect:
 
 The form is sent through a third-party service:
 
-- **Service**: Formspree, Inc. (USA)
+- **Service**: Web3Forms (Web3Creative, India), hosted on Amazon Web Services.
 - **Purpose**: Receiving your enquiry and forwarding it to our email address.
-- **Data stored**: The submitted details are stored by Formspree and forwarded to us.
+- **Data stored**: Web3Forms stores the submitted details encrypted and deletes them after three years at the latest.
 
-To prevent spam, the form contains a field that is invisible to people. In addition, Formspree may show a Google reCAPTCHA check (Google LLC, USA) before sending. Google then receives technical data such as your IP address and browser information and may set cookies. [Formspree’s Privacy Policy](https://formspree.io/legal/privacy-policy) and [Google’s Privacy Policy](https://policies.google.com/privacy) apply.
+To prevent spam, the form contains a field that is invisible to people. In addition, Web3Forms checks every enquiry for spam and sends your IP address and email address to the services CleanTalk and Akismet for this purpose. [Web3Forms’ Privacy Policy](https://web3forms.com/privacy) applies. Before sending, you need to complete an hCaptcha security check (Intuition Machines, Inc., USA). hCaptcha receives your IP address, browser and device details and information on how you use the check, and may set cookies. [hCaptcha’s Privacy Policy](https://www.hcaptcha.com/privacy) applies.
 
 ---
 
@@ -46,7 +46,7 @@ When you visit this website or communicate with us, the following providers may 
 - **Cloudflare, Inc.**: DNS, reverse proxy, site protection, and cookie-free analytics (Cloudflare Web Analytics). **Purpose:** delivery, security, performance, and aggregated technical metrics. **Data:** e.g. IP address (for delivery and security; not stored by analytics), browser data, and aggregated cookie-free statistics. [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/)
 - **Proton AG (Proton Mail)**: Email for enquiries from the contact form and direct email. **Purpose:** handling enquiries and client communication. **Data:** e.g. name, email address, message content. [Proton Privacy Policy](https://proton.me/legal/privacy)
 
-Some providers are based outside Switzerland (e.g. USA). Data may be transferred abroad; they state that appropriate safeguards apply (e.g. standard contractual clauses).
+Some providers are based outside Switzerland (e.g. USA, India). Data may be transferred abroad; they state that appropriate safeguards apply (e.g. standard contractual clauses).
 
 ---
 

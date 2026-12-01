@@ -16,7 +16,11 @@ export const SITE = {
   postalCode: contact.postal_code,
   country: contact.country,
   maps: 'https://maps.app.goo.gl/DaCMiAwSyeWQKWUCA',
-  formspree: 'https://formspree.io/f/mjvnrpje',
+  form: {
+    action: 'https://api.web3forms.com/submit',
+    /** Web3Forms public access key: safe in HTML; it only allows sending to the inbox set in Web3Forms. */
+    accessKey: 'a17dad20-75d5-42d2-823f-735551133473',
+  },
   emailSubject: 'Nachricht von javiapariciofoto.ch',
   social: [
     { name: 'Pixelfed', url: 'https://pixelfed.social/javifoto' },

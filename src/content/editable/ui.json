@@ -341,6 +341,11 @@
       "en": "Send enquiry",
       "es": "Enviar consulta"
     },
+    "captchaRequired": {
+      "de": "Bitte bestätigen Sie zuerst die Sicherheitsabfrage.",
+      "en": "Please complete the security check first.",
+      "es": "Complete primero la verificación de seguridad."
+    },
     "channelEmail": {
       "de": "E-Mail",
       "en": "email",

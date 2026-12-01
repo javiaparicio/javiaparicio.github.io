@@ -262,11 +262,11 @@ hreflang, canonical URLs, Open Graph locales and the sitemap are generated at bu
 
 Edit `src/data/contact.json` (owner, address, CHE, email, phone, VAT note). Markdown pages can insert these values with `{{email}}`, `{{phone}}`, `{{business_name}}`, `{{owner}}`, `{{address}}`, `{{che}}`, `{{legal_form}}` and `{{mwst}}`.
 
-Contact form: Formspree (`src/lib/site.ts` → `formspree`).
+Contact form: Web3Forms (`src/lib/site.ts` → `form`). Plain HTML post, no JavaScript; after sending, Web3Forms redirects to the thank-you page in the visitor's language (`redirect` field, same domain only on the free plan).
 
 ## Content Security Policy
 
-The policy and the other security headers are set in Cloudflare (response header rule), not in this repo. Its `script-src` has no `'unsafe-inline'`, so every script is built as an external file (`assetsInlineLimit` in `astro.config.mjs`). Do not add inline `<script>` blocks or third-party scripts, forms or embeds without updating the Cloudflare policy; the contact form needs `https://formspree.io` in `form-action`.
+The policy and the other security headers are set in Cloudflare (response header rule), not in this repo. Its `script-src` has no `'unsafe-inline'`, so every script is built as an external file (`assetsInlineLimit` in `astro.config.mjs`). Do not add inline `<script>` blocks or third-party scripts, forms or embeds without updating the Cloudflare policy; the contact form needs `https://api.web3forms.com` in `form-action`, and its hCaptcha check needs `https://web3forms.com` in `script-src` plus `https://hcaptcha.com https://*.hcaptcha.com` in `script-src`, `frame-src`, `style-src` and `connect-src`. The Web3Forms/hCaptcha scripts load only on the contact pages.
 
 ---
 
