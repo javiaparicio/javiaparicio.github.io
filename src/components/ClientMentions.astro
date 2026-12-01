@@ -1,0 +1,14 @@
+---
+import type { Locale } from '../lib/i18n';
+import { BERN_CLIENTS } from '../data/clients';
+import { ui } from '../lib/ui';
+import InlineMentions from './InlineMentions.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<InlineMentions heading={ui.clients.heading[locale]} items={BERN_CLIENTS} />

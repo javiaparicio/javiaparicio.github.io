@@ -1,0 +1,105 @@
+---
+type MentionItem = {
+  name: string;
+  url?: string;
+};
+
+interface Props {
+  heading: string;
+  items: readonly MentionItem[] | readonly string[];
+  /** When true and an item has `url`, render an external link. */
+  linked?: boolean;
+}
+
+const { heading, items, linked = false } = Astro.props;
+
+const normalized: MentionItem[] = items.map((item) =>
+  typeof item === 'string' ? { name: item } : item,
+);
+---
+
+<section class="mentions" aria-label={heading}>
+  <p class="mentions__heading">{heading}</p>
+  <ul class="mentions__list">
+    {
+      normalized.map((item, index) => {
+        const showLink = linked && Boolean(item.url);
+        return (
+          <li class="mentions__item">
+            {index > 0 && <span class="mentions__sep" aria-hidden="true">·</span>}
+            {showLink ? (
+              <a
+                class="mentions__name"
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {item.name}
+              </a>
+            ) : (
+              <span class="mentions__name">{item.name}</span>
+            )}
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>
+
+<style>
+  .mentions {
+    width: 100%;
+  }
+
+  .mentions__heading {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  .mentions__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wide);
+    line-height: 1.5;
+    color: var(--color-ink-muted);
+  }
+
+  /* Beat global `li + li { margin-top }` so items stay on one horizontal flow */
+  .mentions__list > .mentions__item,
+  .mentions__list > .mentions__item + .mentions__item {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mentions__sep {
+    color: var(--color-ink-muted);
+  }
+
+  .mentions__name {
+    color: var(--color-ink-muted);
+    text-decoration: none;
+  }
+
+  a.mentions__name {
+    color: var(--color-ink);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
+
+  a.mentions__name:hover {
+    color: var(--color-ink);
+    text-decoration: underline;
+    opacity: 1;
+  }
+</style>

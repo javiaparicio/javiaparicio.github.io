@@ -3,6 +3,8 @@ import { Image } from 'astro:assets';
 import type { Locale } from '../../lib/i18n';
 import { pageHeadings, ui } from '../../lib/ui';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClientMentions from '../ClientMentions.astro';
+import PressMentions from '../PressMentions.astro';
 import portrait from '../../assets/contact/javi.webp';
 
 interface Props {
@@ -20,7 +22,13 @@ const { locale, html } = Astro.props;
     </header>
 
     <div class="contact-layout">
-      <div class="prose" set:html={html} />
+      <div class="about-copy">
+        <div class="prose" set:html={html} />
+        <div class="about-credits">
+          <ClientMentions locale={locale} />
+          <PressMentions locale={locale} linked />
+        </div>
+      </div>
       <figure class="contact-layout__media about-portrait">
         <Image
           src={portrait}
@@ -36,3 +44,11 @@ const { locale, html } = Astro.props;
     </div>
   </div>
 </BaseLayout>
+
+<style>
+  .about-credits {
+    margin-top: var(--gap-section);
+    display: grid;
+    gap: var(--gap-stack);
+  }
+</style>

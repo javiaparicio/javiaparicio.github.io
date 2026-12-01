@@ -7,6 +7,8 @@ import { contactHref, getPagePath, LANDING_PATHS } from '../../lib/routes';
 import { pricingPackages } from '../../content/pages/pricing-packages';
 import { ui } from '../../lib/ui';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ClientMentions from '../ClientMentions.astro';
+import PressMentions from '../PressMentions.astro';
 import Testimonials from '../Testimonials.astro';
 
 interface Props {
@@ -135,6 +137,11 @@ const processSteps = [
 
       <Testimonials lang={locale} />
 
+      <div class="home-credits">
+        <ClientMentions locale={locale} />
+        <PressMentions locale={locale} />
+      </div>
+
       <div class="home-info__block">
         <h2>{ui.home.processTitle[locale]}</h2>
         <ol class="home-info__steps">
@@ -170,6 +177,12 @@ const processSteps = [
 
   .home-open {
     padding-top: var(--space-4);
+  }
+
+  .home-credits {
+    margin-top: calc(var(--space-3) * -1);
+    display: grid;
+    gap: var(--gap-stack);
   }
 
   .home-open__identity {

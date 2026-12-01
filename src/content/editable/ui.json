@@ -215,6 +215,20 @@
       "es": "Pedir presupuesto"
     }
   },
+  "clients": {
+    "heading": {
+      "de": "Ausgewählte Kunden in Bern",
+      "en": "Selected clients in Bern",
+      "es": "Clientes seleccionados en Berna"
+    }
+  },
+  "press": {
+    "heading": {
+      "de": "Porträts veröffentlicht in",
+      "en": "Portraits published in",
+      "es": "Retratos publicados en"
+    }
+  },
   "portfolio": {
     "title": {
       "de": "Portfolio",
