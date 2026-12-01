@@ -78,24 +78,6 @@ export default defineConfig({
   redirects: {
     '/scanme/': '/linktree/',
   },
-  security: {
-    // Emitted as <meta http-equiv="content-security-policy"> (GitHub Pages cannot set headers).
-    // Astro adds hashes for its inlined <style> blocks; every script is an external same-origin file.
-    csp: {
-      directives: [
-        "default-src 'self'",
-        "img-src 'self'",
-        "font-src 'self'",
-        "connect-src 'self' https://cloudflareinsights.com",
-        "form-action 'self' https://formspree.io",
-        "base-uri 'self'",
-        "object-src 'none'",
-      ],
-      scriptDirective: {
-        resources: ["'self'", 'https://static.cloudflareinsights.com'],
-      },
-    },
-  },
   build: {
     // Avoid FOUC: don't defer page/layout CSS to a late external file
     inlineStylesheets: 'always',
@@ -125,10 +107,6 @@ export default defineConfig({
     // Avoid responsive image attrs fighting our CSS and causing layout pops
     layout: 'none',
   },
-  markdown: {
-    // Shiki emits inline styles, which the CSP above would block. The site has no code blocks.
-    syntaxHighlight: false,
-  },
   vite: {
     environments: {
       client: {
@@ -143,8 +121,8 @@ export default defineConfig({
       },
     },
     build: {
-      // Astro inlines script chunks under 4 kB. Keep every JS file external so
-      // script-src can omit 'unsafe-inline'. CSS inlining is unchanged.
+      // Astro inlines script chunks under 4 kB. Keep every JS file external: the
+      // Cloudflare CSP header has no 'unsafe-inline' in script-src. CSS inlining is unchanged.
       assetsInlineLimit(filePath) {
         if (filePath.endsWith('.js') || filePath.endsWith('.mjs')) return false;
       },

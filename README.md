@@ -266,7 +266,7 @@ Contact form: Formspree (`src/lib/site.ts` → `formspree`).
 
 ## Content Security Policy
 
-`astro.config.mjs` → `security.csp`. GitHub Pages cannot send headers, so Astro writes the policy as a `<meta>` tag with hashes for its own inline styles. Only same-origin scripts, Cloudflare Web Analytics and the Formspree form are allowed. Do not add inline `<script>` blocks, `style="…"` attributes or third-party embeds without updating the policy. The policy is not applied in `npm run dev`; check it with `npm run build && npm run preview`.
+The policy and the other security headers are set in Cloudflare (response header rule), not in this repo. Its `script-src` has no `'unsafe-inline'`, so every script is built as an external file (`assetsInlineLimit` in `astro.config.mjs`). Do not add inline `<script>` blocks or third-party scripts, forms or embeds without updating the Cloudflare policy; the contact form needs `https://formspree.io` in `form-action`.
 
 ---
 
