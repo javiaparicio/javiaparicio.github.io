@@ -45,8 +45,9 @@ Diese AGB regeln Fotografie-Dienstleistungen von {{business_name}}. Sie gelten *
 ## **5. Urheberrecht und Nutzungsrechte**
 
 - **{{business_name}}** bleibt Inhaber des Urheberrechts an allen Fotografien (Schweizerisches Urheberrechtsgesetz, URG).
-- Dem Kunden wird eine **nicht ausschliessliche Nutzungslizenz** eingeräumt. **Standard** (sofern im Angebot nicht erweitert): private Nutzung und Darstellung auf den eigenen Websites und Profilen des Kunden (z. B. LinkedIn, Unternehmenswebsite).
-- **Kommerzielle Nutzung** (Werbung Dritter, Druck in grosser Auflage, Weitergabe an Agenturen, Bearbeitung durch Dritte) bedarf **schriftlicher Vereinbarung** und kann zusätzlich vergütet werden.
+- Dem Kunden wird eine **nicht ausschliessliche Nutzungslizenz** eingeräumt. **Standard** (sofern im Angebot nicht erweitert): Nutzung für die eigene Kommunikation des Kunden bzw. seines Unternehmens, online und gedruckt (z. B. LinkedIn, Website, Social Media, Bewerbungen, Visitenkarten, Broschüren, Medienberichte über den Kunden oder sein Unternehmen).
+- Bei Veröffentlichung in Medien und gedruckten Publikationen ist der Bildnachweis **«Foto: Javi Aparicio Foto»** anzugeben. Für Profilbilder, Bewerbungen und Visitenkarten ist kein Bildnachweis nötig.
+- **Weitergehende Nutzung** (Werbung für Dritte, Weitergabe an Agenturen oder andere Unternehmen, Bearbeitung durch Dritte) bedarf **schriftlicher Vereinbarung** und kann zusätzlich vergütet werden.
 - Weiterverkauf, Unterlizenzierung oder Entstellung der Bilder ohne unsere Zustimmung sind untersagt.
 
 ---

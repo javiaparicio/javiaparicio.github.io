@@ -28,7 +28,7 @@ The form is sent through a third-party service:
 - **Purpose**: Receiving your enquiry and forwarding it to our email address.
 - **Data stored**: The submitted details are stored by Formspree and forwarded to us.
 
-To prevent spam, the form contains a field that is invisible to people; we use no cookies and no CAPTCHA service of our own for this. Formspree may run its own abuse checks when you submit the form; [Formspree’s Privacy Policy](https://formspree.io/legal/privacy-policy) applies to them.
+To prevent spam, the form contains a field that is invisible to people. In addition, Formspree may show a Google reCAPTCHA check (Google LLC, USA) before sending. Google then receives technical data such as your IP address and browser information and may set cookies. [Formspree’s Privacy Policy](https://formspree.io/legal/privacy-policy) and [Google’s Privacy Policy](https://policies.google.com/privacy) apply.
 
 ---
 
@@ -69,7 +69,7 @@ We **do not sell your data** and only share it with the providers listed above.
 
 ## **7. Retention**
 
-We keep enquiries for as long as needed to handle them and any follow-up questions. Booking and invoicing records are kept for the statutory period of 10 years (Art. 958f Swiss Code of Obligations).
+Enquiries that do not lead to a booking are deleted once they are closed. Invoices and accounting records are kept for 10 years because the law requires it (Art. 958f Swiss Code of Obligations). All other data is deleted as soon as we no longer need it.
 
 ---
 

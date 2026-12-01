@@ -45,8 +45,9 @@ These terms govern photography services provided by {{business_name}}. They are 
 ## **5. Copyright and Usage Rights**
 
 - **{{business_name}}** remains the **copyright holder** of all photographs (Swiss Copyright Act).
-- The client receives a **non-exclusive licence**. **Standard** use (unless extended in the quote): private use and display on the client’s own websites and profiles (e.g. LinkedIn, company website).
-- **Commercial use** (third-party advertising, large print runs, transfer to agencies, editing by third parties) requires **written agreement** and may incur additional fees.
+- The client receives a **non-exclusive licence**. **Standard** use (unless extended in the quote): use in the client’s own communication or that of their company, online and in print (e.g. LinkedIn, website, social media, job applications, business cards, brochures, media coverage about the client or their company).
+- When images are published in the media or in printed publications, the credit **“Photo: Javi Aparicio Foto”** must be given. No credit is needed for profile pictures, job applications or business cards.
+- **Further use** (advertising for third parties, transfer to agencies or other companies, editing by third parties) requires **written agreement** and may incur additional fees.
 - Resale, sublicensing or alteration of the images without our consent is prohibited.
 
 ---

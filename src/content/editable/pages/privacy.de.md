@@ -28,7 +28,7 @@ Das Formular wird über einen Drittanbieter versendet:
 - **Zweck**: Entgegennahme der Anfrage und Weiterleitung an unsere E-Mail-Adresse.
 - **Gespeicherte Daten**: Die übermittelten Angaben werden von Formspree gespeichert und an uns weitergeleitet.
 
-Zum Schutz vor Spam enthält das Formular ein für Menschen unsichtbares Feld; wir setzen dafür keine Cookies und keinen eigenen CAPTCHA-Dienst ein. Formspree kann beim Absenden eigene Prüfungen gegen Missbrauch durchführen; dafür gilt die [Datenschutzerklärung von Formspree](https://formspree.io/legal/privacy-policy).
+Zum Schutz vor Spam enthält das Formular ein für Menschen unsichtbares Feld. Zusätzlich kann Formspree vor dem Versand eine Sicherheitsabfrage von Google reCAPTCHA (Google LLC, USA) anzeigen. Dabei erhält Google technische Daten wie IP-Adresse und Browserinformationen und kann Cookies setzen. Es gelten die [Datenschutzerklärung von Formspree](https://formspree.io/legal/privacy-policy) und die [Datenschutzerklärung von Google](https://policies.google.com/privacy).
 
 ---
 
@@ -69,7 +69,7 @@ Wir **verkaufen Ihre Daten nicht** und geben sie nur an die oben genannten Diens
 
 ## **7. Aufbewahrung**
 
-Anfragen bewahren wir so lange auf, wie es für ihre Bearbeitung und allfällige Rückfragen nötig ist. Buchungs- und Rechnungsunterlagen bewahren wir während der gesetzlichen Frist von 10 Jahren auf (Art. 958f OR).
+Anfragen, aus denen keine Buchung entsteht, löschen wir, sobald sie abgeschlossen sind. Rechnungen und Buchungsbelege bewahren wir 10 Jahre auf, weil das Gesetz es verlangt (Art. 958f OR). Alle übrigen Daten löschen wir, sobald wir sie nicht mehr benötigen.
 
 ---
 

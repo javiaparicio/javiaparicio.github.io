@@ -28,7 +28,7 @@ El formulario se envía a través de un servicio de terceros:
 - **Finalidad**: Recibir su consulta y reenviarla a nuestro correo electrónico.
 - **Datos almacenados**: Formspree almacena los datos enviados y nos los reenvía.
 
-Para evitar el spam, el formulario incluye un campo invisible para las personas; para ello no usamos cookies ni ningún servicio CAPTCHA propio. Formspree puede realizar sus propias comprobaciones contra abusos al enviar el formulario; a ellas se aplica la [Política de Privacidad de Formspree](https://formspree.io/legal/privacy-policy).
+Para evitar el spam, el formulario incluye un campo invisible para las personas. Además, Formspree puede mostrar una verificación de Google reCAPTCHA (Google LLC, EE. UU.) antes del envío. En ese caso, Google recibe datos técnicos como su dirección IP e información del navegador y puede instalar cookies. Se aplican la [Política de Privacidad de Formspree](https://formspree.io/legal/privacy-policy) y la [Política de Privacidad de Google](https://policies.google.com/privacy).
 
 ---
 
@@ -69,7 +69,7 @@ Utilizamos sus datos para:
 
 ## **7. Conservación**
 
-Conservamos las consultas el tiempo necesario para gestionarlas y atender posibles preguntas posteriores. Los documentos de reservas y facturación se conservan durante el plazo legal de 10 años (art. 958f del Código de Obligaciones suizo).
+Las consultas que no terminan en una reserva se eliminan una vez cerradas. Las facturas y los justificantes contables se conservan 10 años porque la ley lo exige (art. 958f del Código de Obligaciones suizo). El resto de datos se elimina en cuanto deja de ser necesario.
 
 ---
 

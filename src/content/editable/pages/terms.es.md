@@ -45,8 +45,9 @@ Estas condiciones regulan los servicios de fotografía de {{business_name}}. Son
 ## **5. Derechos de autor y licencia de uso**
 
 - **{{business_name}}** conserva los **derechos de autor** de las fotografías (ley suiza de derechos de autor).
-- Al cliente se le concede una **licencia no exclusiva**. **Uso estándar** (salvo ampliación en la oferta): uso privado y publicación en webs y perfiles propios del cliente (p. ej. LinkedIn, web corporativa).
-- **Uso comercial** (publicidad de terceros, grandes tiradas, cesión a agencias, edición por terceros) requiere **acuerdo escrito** y puede tener coste adicional.
+- Al cliente se le concede una **licencia no exclusiva**. **Uso estándar** (salvo ampliación en la oferta): uso en la comunicación propia del cliente o de su empresa, en línea e impresa (p. ej. LinkedIn, web, redes sociales, candidaturas, tarjetas de visita, folletos, noticias en medios sobre el cliente o su empresa).
+- En publicaciones en medios y en publicaciones impresas debe indicarse el crédito **«Foto: Javi Aparicio Foto»**. No hace falta en fotos de perfil, candidaturas ni tarjetas de visita.
+- **Otros usos** (publicidad para terceros, cesión a agencias u otras empresas, edición por terceros) requieren **acuerdo escrito** y pueden tener coste adicional.
 - Queda prohibida la reventa, sublicencia o alteración de las imágenes sin nuestro consentimiento.
 
 ---
