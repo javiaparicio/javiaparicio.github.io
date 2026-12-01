@@ -21,6 +21,7 @@ Through the contact form we collect:
 - Company / role (optional)
 - Email address
 - Preferred dates and message
+- Website language (de, en or es)
 
 The form is sent through a third-party service:
 

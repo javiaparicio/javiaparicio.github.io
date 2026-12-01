@@ -49,6 +49,7 @@ const directHtml = applyContentTokens(
 
 <form class="contact-form" action={SITE.form.action} method="POST" data-locale={locale}>
   <input type="hidden" name="access_key" value={SITE.form.accessKey} />
+  <input type="hidden" name="language" value={locale} />
   <label for="service">{ui.contact.service[locale]}</label>
   <select id="service" name="service" required>
     <option value="" disabled selected>{ui.contact.servicePh[locale]}</option>

@@ -21,6 +21,7 @@ A través del formulario de contacto recopilamos:
 - Empresa / rol (opcional)
 - Dirección de correo electrónico
 - Fechas preferidas y mensaje
+- Idioma del sitio (de, en o es)
 
 El formulario se envía a través de un servicio de terceros:
 

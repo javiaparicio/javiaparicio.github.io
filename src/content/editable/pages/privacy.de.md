@@ -21,6 +21,7 @@ E-Mail: [{{email}}](mailto:{{email}})
 - Firma / Rolle (freiwillig)
 - E-Mail-Adresse
 - Wunschtermine und Nachricht
+- Sprache der Website (de, en oder es)
 
 Das Formular wird über einen Drittanbieter versendet:
 
