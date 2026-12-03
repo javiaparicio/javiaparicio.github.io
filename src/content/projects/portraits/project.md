@@ -40,37 +40,44 @@ captions:
   "13.webp":
     name: Jessica
     url: https://www.instagram.com/jessicagomezreal3/
-  "14.webp":
+  "34.webp":
     name: Iryna Berdnyk
     url: https://irynaberdnyk.com/
-  "15.webp":
+  "35.webp":
     name: Alessandra
     url: https://www.instagram.com/travelmodel.s/
-  "16.webp":
+  "36.webp":
     name: Sofia
     url: https://www.instagram.com/sofiiainternational/
-  "17.webp":
+  "37.webp":
     name: Alessandra
     url: https://www.instagram.com/travelmodel.s/
-  "18.webp": { name: Liuba }
-  "19.webp":
+  "38.webp": { name: Liuba }
+  "39.webp":
     name: Maryna
     url: https://www.instagram.com/ar.maryna/
-  "21.webp":
+
+  "40.webp":
+    name: Julia
+    url: https://www.instagram.com/jlzyu/
+
+
+  "78.webp":
     name: Mica
     url: https://www.instagram.com/micaelaweberrr/
-  "25.webp":
+  "79.webp": { name: Alessandra }
+
+  "95.webp":
     name: Bexxii
     url: https://www.instagram.com/modelbexxii/
-  "95.webp": { name: Alessandra }
   "96.webp": { name: Frank }
-  "97.webp":
-    name: Veronika Valentova
-    url: https://www.instagram.com/veronika_valentova_model_/
-  "98.webp":
+  "97.webp": 
     name: Ksenia Gratch
     url: https://www.instagram.com/kseniagratch/
-  "99.webp": { name: Liubov }
+  "98.webp": { name: Liubov }
+  "99.webp":
+    name: Veronika Valentova
+    url: https://www.instagram.com/veronika_valentova_model_/  
   "100.webp":
     name: Soraya Romero
     url: https://sorayaromero.com/
