@@ -23,13 +23,11 @@ captions:
   "01.webp":
     name: José
     url: https://www.instagram.com/joseditionvisual/
-  "02.webp":
-    name: José
-    url: https://www.instagram.com/joseditionvisual/
-  "05.webp": { name: Frank }
+  "02.webp": { name: Alessandra }
+  "03.webp":
+    name: Lona
+    url: https://www.instagram.com/itslona_model/
   "06.webp": { name: Nana }
-  "08.webp": { name: Kathy }
-  "09.webp": { name: Leiba }
   "10.webp":
     name: Evgenia
     url: https://www.instagram.com/jeya.artmodel/
@@ -40,8 +38,8 @@ captions:
     name: MioNeo
     url: https://www.mioneo.ch/
   "13.webp":
-    name: Demmi Fray
-    url: https://www.instagram.com/demifrayy/
+    name: Jessica
+    url: https://www.instagram.com/jessicagomezreal3/
   "14.webp":
     name: Iryna Berdnyk
     url: https://irynaberdnyk.com/
@@ -58,32 +56,23 @@ captions:
   "19.webp":
     name: Maryna
     url: https://www.instagram.com/ar.maryna/
-  "20.webp":
-    name: Lona
-    url: https://www.instagram.com/itslona_model/
   "21.webp":
     name: Mica
     url: https://www.instagram.com/micaelaweberrr/
-  "22.webp":
-    name: José
-    url: https://www.instagram.com/joseditionvisual/
-  "23.webp":
-    name: Robert
-    url: https://www.instagram.com/rsegarra16/
   "25.webp":
     name: Bexxii
     url: https://www.instagram.com/modelbexxii/
-  "26.webp":
-    name: Jessica
-    url: https://www.instagram.com/jessicagomezreal3/
-  "27.webp": { name: Frank }
-  "28.webp":
-    name: Ksenia Gratch
-    url: https://www.instagram.com/kseniagratch/
-  "29.webp":
+  "95.webp": { name: Alessandra }
+  "96.webp": { name: Frank }
+  "97.webp":
     name: Veronika Valentova
     url: https://www.instagram.com/veronika_valentova_model_/
-  "30.webp":
+  "98.webp":
+    name: Ksenia Gratch
+    url: https://www.instagram.com/kseniagratch/
+  "99.webp": { name: Liubov }
+  "100.webp":
     name: Soraya Romero
     url: https://sorayaromero.com/
+
 ---
