@@ -100,14 +100,14 @@
       "es": "Solicitar sesión"
     },
     "servicesTitle": {
-      "de": "Pakete",
-      "en": "Packages",
-      "es": "Paquetes"
+      "de": "Leistungen",
+      "en": "Services",
+      "es": "Servicios"
     },
     "moreInfo": {
-      "de": "Alle Pakete & Preise",
-      "en": "View all packages & pricing",
-      "es": "Ver tarifas y paquetes"
+      "de": "Alle Leistungen & Preise",
+      "en": "View all services & pricing",
+      "es": "Ver tarifas y servicios"
     },
     "forWhomTitle": {
       "de": "Für wen",
